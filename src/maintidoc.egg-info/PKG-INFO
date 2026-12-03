@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: maintidoc
+Version: 0.1.0
+Requires-Python: >=3.10
+Requires-Dist: pymupdf>=1.24
+Requires-Dist: pytesseract>=0.3.10
+Requires-Dist: pillow>=10
+Requires-Dist: pydantic>=2
+Requires-Dist: pyyaml>=6
+Requires-Dist: qdrant-client>=1.9
+Requires-Dist: sentence-transformers>=3
+Requires-Dist: fastapi>=0.110
+Requires-Dist: uvicorn>=0.29
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: langchain-core>=0.3
+Requires-Dist: langchain-ollama>=0.2
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
+Provides-Extra: ui
+Requires-Dist: streamlit>=1.35; extra == "ui"
+Requires-Dist: requests; extra == "ui"

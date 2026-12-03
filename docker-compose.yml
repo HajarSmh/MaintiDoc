@@ -1,0 +1,5 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest   # à figer sur une version précise
+    ports: ["6333:6333"]
+    volumes: ["./qdrant_storage:/qdrant/storage"]

@@ -1,0 +1,24 @@
+{
+  "text_to_image": {
+    "image_seule": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.1111111111111111
+    },
+    "texte_seul": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0
+    },
+    "fusion": {
+      "recall_at_1": 0.1111111111111111,
+      "recall_at_5": 0.8888888888888888,
+      "recall_at_10": 1.0
+    }
+  },
+  "image_to_image": {
+    "n": 36,
+    "recall_at_1": 0.027777777777777776,
+    "recall_at_5": 0.1388888888888889
+  }
+}

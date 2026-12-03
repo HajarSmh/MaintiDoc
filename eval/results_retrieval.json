@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "doc": {
+      "n": 102,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "value_in_top5": 1.0
+    },
+    "doc_scanned": {
+      "n": 6,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "value_in_top5": 1.0
+    },
+    "access_allowed": {
+      "n": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "value_in_top5": 1.0
+    }
+  },
+  "recall_by_kind": {
+    "seuil": {
+      "n": 36,
+      "recall_at_5": 1.0
+    },
+    "filtre": {
+      "n": 36,
+      "recall_at_5": 1.0
+    },
+    "puissance": {
+      "n": 36,
+      "recall_at_5": 1.0
+    },
+    "autre": {
+      "n": 4,
+      "recall_at_5": 1.0
+    }
+  },
+  "failure_causes": {},
+  "failures": [],
+  "access_leaks": [],
+  "top1_score_answerable": {
+    "min": 0.636,
+    "p10": 0.691,
+    "median": 0.717,
+    "max": 0.743
+  },
+  "top1_score_abstain": {
+    "min": 0.387,
+    "p10": 0.387,
+    "median": 0.492,
+    "max": 0.596
+  }
+}

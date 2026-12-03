@@ -1,0 +1,29 @@
+[project]
+name = "maintidoc"
+version = "0.1.0"
+requires-python = ">=3.10"
+# Versions à figer (pip freeze > requirements.lock) une fois l'environnement validé.
+dependencies = [
+  "pymupdf>=1.24",
+  "pytesseract>=0.3.10",
+  "pillow>=10",
+  "pydantic>=2",
+  "pyyaml>=6",
+  "qdrant-client>=1.9",
+  "sentence-transformers>=3",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "langchain-core>=0.3",
+  "langchain-ollama>=0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+ui = ["streamlit>=1.35", "requests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

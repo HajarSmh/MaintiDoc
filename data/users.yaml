@@ -1,0 +1,8 @@
+# Utilisateurs FICTIFS de démonstration. Jamais de vrais secrets dans ce fichier.
+users:
+  - id: alice
+    token: demo-token-alice
+    groups: [techniciens]
+  - id: bob
+    token: demo-token-bob
+    groups: [responsables]

@@ -141,6 +141,7 @@ def main():
     all_groups = ["techniciens", "responsables"]
     qid = 0
     image_questions = []
+    meaning_questions = []
 
     def add(q, **kw):
         nonlocal qid; qid += 1
@@ -162,6 +163,7 @@ def main():
                 type="doc_scanned" if scanned else "doc", user_groups=all_groups,
                 expected_document_id=doc_id, expected_page=3, expected_value=str(info["hours"]))
             image_questions.append((doc_id, f"Montre le panneau de commande de la {f['label']} {model}"))
+            meaning_questions.append((doc_id, f"Que signifie le voyant orange sur la {f['label']} {model} ?", info["orange"][0]))
             add(f"Quelle est la puissance nominale de la {f['label']} {model} ?",
                 type="doc", user_groups=all_groups, expected_document_id=doc_id, expected_page=1,
                 expected_value=str(info["kw"]))
@@ -186,6 +188,9 @@ def main():
     for doc_id, q in image_questions:               # ajoutées en fin de liste : les identifiants existants ne bougent pas
         add(q, type="image", user_groups=all_groups, expected_document_id=doc_id,
             expected_page=4, expected_element="figure_4_1")
+
+    for doc_id, q, meaning in meaning_questions:     # « que signifie... » : la réponse est dans la colonne Signification
+        add(q, type="doc", user_groups=all_groups, expected_document_id=doc_id, expected_page=2, expected_value=meaning)
 
     (a.out / "manifest.yaml").write_text(yaml.safe_dump({"documents": manifest}, allow_unicode=True, sort_keys=False),
                                          encoding="utf-8")

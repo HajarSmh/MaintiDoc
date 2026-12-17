@@ -33,6 +33,14 @@ class Settings:
     # --- recherche / abstention ---
     top_k: int = int(os.getenv("TOP_K", "5"))
     min_score: float = float(os.getenv("MIN_SCORE", "0.62"))   # PROVISOIRE : à calibrer (voir rapport)
+    # --- maintenance (serveur MCP) et agent ---
+    maintenance_db: str = os.getenv("MAINTENANCE_DB", "data/maintenance.db")
+    approval_ttl_s: int = int(os.getenv("APPROVAL_TTL_S", "900"))          # validité d'une approbation
+    mcp_timeout_s: float = float(os.getenv("MCP_TIMEOUT_S", "30"))
+    max_mcp_calls: int = int(os.getenv("MAX_MCP_CALLS", "3"))              # budget du cadrage : 3 par demande
+    max_llm_calls: int = int(os.getenv("MAX_LLM_CALLS", "6"))              # budget du cadrage : 6 par demande
+    max_auto_seconds: float = float(os.getenv("MAX_AUTO_SECONDS", "600"))  # cible sur GPU : 60 s
+    max_draft_edits: int = int(os.getenv("MAX_DRAFT_EDITS", "3"))
     # --- API ---
     users_file: str = os.getenv("USERS_FILE", "data/users.yaml")
     prompts_dir: str = os.getenv("PROMPTS_DIR", "prompts")

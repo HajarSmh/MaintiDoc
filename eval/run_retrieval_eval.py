@@ -18,7 +18,7 @@ def _norm(text: str) -> str:
 
 def question_kind(q: dict) -> str:
     text = q["question"].lower()
-    for kind, key in (("seuil", "seuil"), ("filtre", "filtre"), ("puissance", "puissance")):
+    for kind, key in (("signification", "signifie"), ("seuil", "seuil"), ("filtre", "filtre"), ("puissance", "puissance")):
         if key in text:
             return kind
     return "autre"

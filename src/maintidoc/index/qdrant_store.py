@@ -1,16 +1,29 @@
+import threading
+
 from qdrant_client import QdrantClient, models
 
 from ..config import settings
 from ..schemas import Element
 
 _client: QdrantClient | None = None
+_client_lock = threading.Lock()
 
 
 def get_client() -> QdrantClient:
+    """Client unique du processus. La création est protégée : en mode local, un 2e client sur le même dossier échoue."""
     global _client
     if _client is None:
-        _client = (QdrantClient(url=settings.qdrant_url) if settings.qdrant_url
-                   else QdrantClient(path=settings.qdrant_path))
+        with _client_lock:
+            if _client is None:
+                try:
+                    _client = (QdrantClient(url=settings.qdrant_url) if settings.qdrant_url
+                               else QdrantClient(path=settings.qdrant_path))
+                except RuntimeError as exc:
+                    if "already accessed" not in str(exc):
+                        raise
+                    raise RuntimeError(
+                        "Le dossier Qdrant local est déjà utilisé par un autre processus (autre uvicorn, ingestion ou "
+                        "évaluation). Fermez-le puis réessayez, ou utilisez un serveur Qdrant (QDRANT_URL).") from exc
     return _client
 
 
@@ -84,6 +97,7 @@ def get_element(document_id: str, element_id: str, user_groups: list[str]) -> di
 
 def close() -> None:
     global _client
-    if _client is not None:
-        _client.close()
-        _client = None
+    with _client_lock:
+        if _client is not None:
+            _client.close()
+            _client = None

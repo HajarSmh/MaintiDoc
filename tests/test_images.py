@@ -11,8 +11,7 @@ from qdrant_client import QdrantClient
 
 from maintidoc.api import auth, main
 from maintidoc.config import settings
-from maintidoc.index import clip_embedder, qdrant_store
-from maintidoc.index import clip_embedder
+from maintidoc.index import clip_embedder, embedder, qdrant_store
 from maintidoc.ingestion import extract, pipeline
 from maintidoc.rag import retriever
 from maintidoc.schemas import Element
@@ -58,8 +57,8 @@ def make_pdf(path, color):
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    monkeypatch.setattr(clip_embedder, "embed", lambda t, batch_size=8: [[1.0, 0, 0, 0, 0]] * len(t))
-    monkeypatch.setattr(clip_embedder, "dim", lambda: 5)
+    monkeypatch.setattr(embedder, "embed", lambda t, batch_size=8: [[1.0, 0, 0, 0, 0]] * len(t))
+    monkeypatch.setattr(embedder, "dim", lambda: 5)
     monkeypatch.setattr(clip_embedder, "dim", lambda: D)
     monkeypatch.setattr(clip_embedder, "embed_texts", fake_text)
     monkeypatch.setattr(clip_embedder, "embed_images", fake_images)

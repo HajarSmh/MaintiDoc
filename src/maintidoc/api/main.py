@@ -15,6 +15,7 @@ from ..rag import retriever
 from ..rag.chain import RagChain
 from ..schemas import AnswerOut
 from . import auth
+from . import agent_routes  # noqa: E402
 
 
 log = logging.getLogger("maintidoc.api")
@@ -209,3 +210,5 @@ def search_by_image(
             for p in passages
         ]
     }
+
+app.include_router(agent_routes.router)

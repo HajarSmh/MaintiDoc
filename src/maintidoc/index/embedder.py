@@ -1,9 +1,8 @@
-from functools import lru_cache
-
 from ..config import settings
+from ..util import once
 
 
-@lru_cache(maxsize=1)
+@once
 def _model():
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(settings.embed_model, device="cpu")

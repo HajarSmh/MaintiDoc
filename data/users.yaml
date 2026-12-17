@@ -1,8 +1,11 @@
 # Utilisateurs FICTIFS de démonstration. Jamais de vrais secrets dans ce fichier.
+# groups : droits sur les documents et les actions ; sites : équipements dont on peut lire/créer les données.
 users:
   - id: alice
     token: demo-token-alice
     groups: [techniciens]
+    sites: [A]
   - id: bob
     token: demo-token-bob
     groups: [responsables]
+    sites: [A, B]

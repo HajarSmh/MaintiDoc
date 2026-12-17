@@ -4,20 +4,20 @@
 - textes : clip-ViT-B-32-multilingual-v1 (aligné sur l'espace des images de clip-ViT-B-32)
 """
 import io
-from functools import lru_cache
 
 from PIL import Image, UnidentifiedImageError
 
 from ..config import settings
+from ..util import once
 
 
-@lru_cache(maxsize=1)
+@once
 def _text_model():
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(settings.clip_text_model, device="cpu")
 
 
-@lru_cache(maxsize=1)
+@once
 def _image_model():
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(settings.clip_image_model, device="cpu")

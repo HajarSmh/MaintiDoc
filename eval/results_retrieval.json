@@ -1,10 +1,10 @@
 {
   "summary": {
     "doc": {
-      "n": 102,
-      "recall_at_5": 1.0,
-      "mrr_at_10": 1.0,
-      "value_in_top5": 1.0
+      "n": 138,
+      "recall_at_5": 0.9927536231884058,
+      "mrr_at_10": 0.9088164251207724,
+      "value_in_top5": 0.9927536231884058
     },
     "doc_scanned": {
       "n": 6,
@@ -35,15 +35,35 @@
     "autre": {
       "n": 4,
       "recall_at_5": 1.0
+    },
+    "signification": {
+      "n": 36,
+      "recall_at_5": 0.9722222222222222
     }
   },
-  "failure_causes": {},
-  "failures": [],
+  "failure_causes": {
+    "bon document, mauvaise page": 1
+  },
+  "failures": [
+    {
+      "id": "q158",
+      "kind": "signification",
+      "question": "Que signifie le voyant orange sur la pompe centrifuge P-101 ?",
+      "rank": 6,
+      "cause": "bon document, mauvaise page",
+      "expected": "manuel_pompe_p101 p.2",
+      "top3": [
+        "manuel_pompe_p101 p.4 (figure)",
+        "manuel_pompe_p101 p.4 (paragraph)",
+        "manuel_pompe_p103 p.4 (figure)"
+      ]
+    }
+  ],
   "access_leaks": [],
   "top1_score_answerable": {
     "min": 0.636,
-    "p10": 0.691,
-    "median": 0.717,
+    "p10": 0.694,
+    "median": 0.719,
     "max": 0.743
   },
   "top1_score_abstain": {

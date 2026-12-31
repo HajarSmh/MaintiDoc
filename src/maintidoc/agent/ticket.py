@@ -76,9 +76,9 @@ def make_draft(equipment_id: str, title: str, description: str, sources: list[di
             "content_hash": approval.content_hash(equipment_id, title, description)}
 
 
-def _assemble(body: str, history, open_tickets, citations: list[dict]) -> str:
-    """Corps rédigé + faits d'exploitation + sources documentaires, le tout limité à DESCRIPTION_MAX."""
-    blocks = []
+def _assemble(body: str, history, open_tickets, citations: list[dict], observation: str | None = None) -> str:
+    """Corps rédigé + observation photo + faits d'exploitation + sources, le tout limité à DESCRIPTION_MAX."""
+    blocks = [observation] if observation else []
     facts = facts_lines(history, open_tickets)
     if facts:
         blocks.append("\n".join(facts))
@@ -88,7 +88,7 @@ def _assemble(body: str, history, open_tickets, citations: list[dict]) -> str:
     return body[:DESCRIPTION_MAX - len(tail)].rstrip() + tail
 
 
-def template_draft(equipment_id, question, answer, citations, history, open_tickets) -> dict:
+def template_draft(equipment_id, question, answer, citations, history, open_tickets, observation=None) -> dict:
     """Brouillon déterministe : uniquement des données maîtrisées (demande, réponse vérifiée, comptes, dates)."""
     short = re.sub(r"\s+", " ", documentary_query(question)).strip()[:80]
     lines = [f"Demande de l'utilisateur : {re.sub(chr(10), ' ', question).strip()}"]
@@ -97,10 +97,11 @@ def template_draft(equipment_id, question, answer, citations, history, open_tick
     else:
         lines.append("Aucune source documentaire suffisante n'a été trouvée pour cette demande.")
     return make_draft(equipment_id, f"[{equipment_id}] {short}",
-                      _assemble("\n".join(lines), history, open_tickets, citations), citations)
+                      _assemble("\n".join(lines), history, open_tickets, citations, observation), citations)
 
 
-def _validated_llm_draft(raw: str, equipment_id, allowed_text: str, citations, history, open_tickets) -> dict | None:
+def _validated_llm_draft(raw: str, equipment_id, allowed_text: str, citations, history, open_tickets,
+                         observation=None) -> dict | None:
     try:
         text = TicketText.model_validate_json(_extract_json(raw))
     except (ValidationError, json.JSONDecodeError):
@@ -116,14 +117,16 @@ def _validated_llm_draft(raw: str, equipment_id, allowed_text: str, citations, h
         return None
     if not title.startswith(f"[{equipment_id}]"):
         title = f"[{equipment_id}] {title}"
-    return make_draft(equipment_id, title, _assemble(description, history, open_tickets, citations), citations)
+    return make_draft(equipment_id, title, _assemble(description, history, open_tickets, citations, observation),
+                      citations)
 
 
-def build_draft(draft_chain, equipment_id, question, answer, history, open_tickets) -> tuple[dict, bool]:
-    """Retourne (brouillon, un appel au LLM a-t-il été tenté)."""
+def build_draft(draft_chain, equipment_id, question, answer, history, open_tickets,
+                observation: str | None = None) -> tuple[dict, bool]:
+    """Retourne (brouillon, un appel au LLM a-t-il été tenté). L'observation photo est ajoutée par le code."""
     citations = [{"document_id": c["document_id"], "page": c["page"], "element_id": c["element_id"]}
                  for c in (answer or {}).get("citations", [])]
-    fallback = template_draft(equipment_id, question, answer, citations, history, open_tickets)
+    fallback = template_draft(equipment_id, question, answer, citations, history, open_tickets, observation)
     if draft_chain is None:
         return fallback, False
     doc_question = documentary_query(question)
@@ -135,4 +138,4 @@ def build_draft(draft_chain, equipment_id, question, answer, history, open_ticke
         return fallback, True
     allowed = " ".join([doc_question, answer_text, equipment_id]
                        + [f"{c['document_id']} {c['page']} {c['element_id']}" for c in citations])
-    return _validated_llm_draft(raw, equipment_id, allowed, citations, history, open_tickets) or fallback, True
+    return _validated_llm_draft(raw, equipment_id, allowed, citations, history, open_tickets, observation) or fallback, True

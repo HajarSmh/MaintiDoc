@@ -1,6 +1,7 @@
 """Routes de l'agent : question + historique + brouillon de ticket, puis approbation humaine.
 
 POST /agent/ask      lance le workflow ; peut répondre « awaiting_approval » avec un brouillon de ticket
+POST /agent/ask/photo  même demande, accompagnée d'une photo (formulaire multipart) analysée par le VLM
 POST /agent/approve  l'utilisateur approuve l'empreinte EXACTE du contenu qu'il a lu -> jeton -> création via MCP
 POST /agent/edit     l'utilisateur modifie le brouillon -> nouvelle empreinte -> nouvelle approbation nécessaire
 POST /agent/cancel   abandonne le brouillon
@@ -14,7 +15,7 @@ import uuid
 
 import httpx
 import ollama
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from ..agent.graph import Agent, build_agent
@@ -23,7 +24,9 @@ from ..config import settings
 from ..maintenance import approval
 from ..schemas import Citation
 from ..util import once
-from . import auth
+from ..vision.analyzer import prepare_image
+from . import auth, limits, observability
+from .uploads import read_upload
 
 approval.ensure_secret()        # le secret d'approbation vient de l'environnement ; à défaut, secret éphémère
 log = logging.getLogger("maintidoc.agent")
@@ -55,6 +58,7 @@ class AgentOut(BaseModel):
     uncertainties: list[str] = Field(default_factory=list)
     clarification_question: str | None = None
     equipment_id: str | None = None
+    visual: dict | None = None         # observation typée de la photo : ni diagnostic, ni source
     history: list[dict] | None = None
     open_tickets: list[dict] | None = None
     proposed_action: ProposedTicket | None = None
@@ -81,8 +85,10 @@ class CancelIn(BaseModel):
 @once
 def get_agent() -> Agent:
     from ..agent.ticket import make_draft_chain
+    from ..vision.analyzer import VisionAnalyzer
     from . import main
-    return build_agent(main.get_chain(), default_tools_factory, draft_chain=make_draft_chain())
+    return build_agent(main.get_chain(), default_tools_factory, draft_chain=make_draft_chain(),
+                       vision=VisionAnalyzer() if settings.enable_vlm else None)
 
 
 def get_tools_factory():
@@ -106,7 +112,7 @@ def _respond(run_id: str, user: dict, result: dict) -> AgentOut:
         run_id=run_id, status=status, answer=answer.get("answer") or result.get("message"),
         citations=answer.get("citations", []), uncertainties=answer.get("uncertainties", []),
         clarification_question=result.get("clarification_question"), equipment_id=result.get("equipment_id"),
-        history=result.get("history"), open_tickets=result.get("open_tickets"), proposed_action=proposed,
+        visual=result.get("visual"), history=result.get("history"), open_tickets=result.get("open_tickets"), proposed_action=proposed,
         ticket=result.get("ticket"), notes=result.get("notes", []),
         budgets={"mcp_calls": result.get("mcp_calls", 0), "llm_calls": result.get("llm_calls", 0),
                  "auto_seconds": round(result.get("auto_elapsed", 0.0), 2)})
@@ -149,14 +155,35 @@ def _llm_errors(call):
 
 
 # ----------------------------------------------------------------------- routes ---
-@router.post("/agent/ask", response_model=AgentOut)
-def agent_ask(body: AgentAskIn, user: dict = Depends(auth.current_user), agent: Agent = Depends(get_agent)):
+def _ask(question: str, family: str | None, user: dict, agent: Agent, photo: bytes | None = None) -> AgentOut:
     run_id = uuid.uuid4().hex
-    result = _llm_errors(lambda: agent.start(run_id, body.question, user, body.equipment_family))
+    extra = {} if photo is None else {"photo": photo}
+    result = _llm_errors(lambda: agent.start(run_id, question, user, family, **extra))
     out = _respond(run_id, user, result)
+    observability.OUTCOMES.labels("agent", out.status).inc()
+    observability.TOOL_CALLS.inc(out.budgets["mcp_calls"])
+    observability.MODEL_CALLS.inc(out.budgets["llm_calls"])
     log.info("agent_ask user=%s run=%s status=%s mcp=%s llm=%s", user["id"], run_id, out.status,
              out.budgets["mcp_calls"], out.budgets["llm_calls"])
     return out
+
+
+@router.post("/agent/ask", response_model=AgentOut)
+def agent_ask(body: AgentAskIn, user: dict = Depends(limits.limited_user), agent: Agent = Depends(get_agent)):
+    return _ask(body.question, body.equipment_family, user, agent)
+
+
+@router.post("/agent/ask/photo", response_model=AgentOut)
+def agent_ask_photo(question: str = Form(min_length=3, max_length=1000), equipment_family: str | None = Form(default=None),
+                    file: UploadFile = File(...), user: dict = Depends(limits.limited_user),
+                    agent: Agent = Depends(get_agent)):
+    """La photo est validée, réduite, débarrassée de ses métadonnées, analysée, puis oubliée."""
+    data = read_upload(file, settings.max_upload_mb)
+    try:
+        photo = prepare_image(data)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return _ask(question, equipment_family, user, agent, photo)
 
 
 @router.post("/agent/approve", response_model=AgentOut)

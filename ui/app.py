@@ -32,8 +32,8 @@ question = st.text_area("Votre question", placeholder="Quel est le seuil du voya
 photo = st.file_uploader("Photo du panneau ou de l'équipement (optionnel)", type=["png", "jpg", "jpeg"])
 if photo:
     st.image(photo.getvalue(), width=250)
-    st.caption("La photo sert pour l'instant à retrouver des figures similaires (recherche visuelle CLIP). "
-               "Son analyse par un modèle vision-langage est prévue à l'étape suivante.")
+    st.caption("Mode Assistant : la photo est décrite par le modèle vision-langage (plaque, voyants allumés). "
+               "Dans les deux modes, elle sert aussi à retrouver des figures similaires. Elle n'est pas conservée.")
 
 
 def call(method, path, **kwargs):
@@ -107,8 +107,24 @@ def render_ticket_card(data):
         act("/agent/cancel", {"run_id": data["run_id"]})
 
 
+VISUAL_ISSUES = {"flou": "photo floue", "sombre": "photo trop sombre", "reflet": "reflet", "cadrage": "cadrage incomplet",
+                 "plaque_illisible": "plaque illisible"}
+
+
+def render_visual(visual):
+    """Ce que le modèle a VU, séparé de ce que les documents ÉTABLISSENT."""
+    if not visual:
+        return
+    st.subheader("Observation de la photo (à confirmer)")
+    st.markdown(f"- Plaque lue : {visual.get('equipment_id') or 'non lisible'}\n"
+                f"- Voyants allumés : {', '.join(visual.get('lit') or []) or 'aucun identifié'}\n"
+                f"- Défauts : {', '.join(VISUAL_ISSUES.get(i, i) for i in visual.get('issues') or []) or 'aucun signalé'}")
+    st.caption("Observation automatique : elle ne constitue ni une source, ni un diagnostic.")
+
+
 def render_agent(data):
     render_status(data)
+    render_visual(data.get("visual"))
     for note in data.get("notes", []):
         st.caption(f"Note : {note}")
     if data.get("ticket"):
@@ -136,7 +152,11 @@ def render_simple(data):
 if st.button("Poser la question", type="primary") and question.strip():
     chosen = None if family == "(toutes)" else family
     with st.spinner("Recherche et génération en cours (le modèle tourne sur CPU, patience)..."):
-        if mode == MODE_AGENT:
+        if mode == MODE_AGENT and photo:
+            form = {"question": question} | ({"equipment_family": chosen} if chosen else {})
+            data = call("POST", "/agent/ask/photo", data=form,
+                        files={"file": (photo.name, photo.getvalue(), photo.type)})
+        elif mode == MODE_AGENT:
             data = call("POST", "/agent/ask", json={"question": question, "equipment_family": chosen})
         else:
             data = call("POST", "/ask", json={"question": question, "equipment_family": chosen})

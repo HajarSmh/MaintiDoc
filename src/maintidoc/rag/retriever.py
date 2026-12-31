@@ -13,6 +13,7 @@ class Passage:
     score: float        # score de la modalité d'origine (cosinus texte ou CLIP : non comparables)
     payload: dict
     modality: str = "text"   # "text", "image" ou "text+image"
+    rerank_score: float | None = None
 
 
 def passage_text(p: Passage) -> str:

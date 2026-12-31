@@ -1,5 +1,110 @@
+# Déploiement de démonstration, sur une seule machine. Mode d'emploi : docs/deploiement.md
+#
+#   docker compose --profile preparation run --rm modeles       1. modèles Ollama     (réseau sortant)
+#   docker compose --profile preparation run --rm preparation   2. modèles HF, index, base fictive (réseau sortant)
+#   docker compose up -d                                        3. service            (API sans réseau sortant)
+#   docker compose --profile telegram up -d                     4. bot Telegram, facultatif
+#
+# Réseau « interne » : aucun accès à Internet. Même détourné, un composant qui lit des documents ne peut rien exfiltrer.
+
+x-app: &app
+  image: maintidoc:0.2.0
+  build: .
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging: &logs
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}        # durée de conservation bornée
+
+x-reglages: &reglages
+  QDRANT_URL: http://qdrant:6333
+  OLLAMA_URL: http://ollama:11434
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+  VLM_MODEL: ${VLM_MODEL:-qwen2.5vl:3b}
+  ANSWER_PROMPT: ${ANSWER_PROMPT:-answer_v1}
+  RERANKER_MODEL: ${RERANKER_MODEL:-}
+  EVIDENCE_CHECK: ${EVIDENCE_CHECK:-0}
+  QUOTA_PER_HOUR: ${QUOTA_PER_HOUR:-60}
+  MAX_AUTO_SECONDS: ${MAX_AUTO_SECONDS:-600}
+
 services:
   qdrant:
-    image: qdrant/qdrant:latest   # à figer sur une version précise
-    ports: ["6333:6333"]
-    volumes: ["./qdrant_storage:/qdrant/storage"]
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    volumes: ["qdrant:/qdrant/storage"]
+    networks: [interne]
+    logging: *logs
+
+  ollama:
+    image: ollama/ollama:0.40.25
+    restart: unless-stopped
+    volumes: ["ollama:/root/.ollama"]
+    networks: [interne]
+    logging: *logs
+
+  api:
+    <<: *app
+    environment:
+      <<: *reglages
+      HF_HUB_OFFLINE: "1"
+      MAINTIDOC_APPROVAL_SECRET: ${MAINTIDOC_APPROVAL_SECRET:?definir MAINTIDOC_APPROVAL_SECRET dans .env}
+    volumes: ["./data:/app/data", "./models:/app/models:ro", "hf:/modeles"]
+    networks: [interne]
+    depends_on: [qdrant, ollama]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  ui:
+    <<: *app
+    command: ["streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--browser.gatherUsageStats=false"]
+    environment: {API_URL: "http://api:8000"}
+    volumes: ["./data/users.yaml:/app/data/users.yaml:ro"]
+    ports: ["127.0.0.1:8501:8501"]                   # accessible depuis cette machine seulement
+    networks: [interne, sortie]
+    depends_on: {api: {condition: service_healthy}}
+
+  telegram:
+    <<: *app
+    profiles: [telegram]
+    command: ["python", "-m", "maintidoc.clients.telegram_bot"]
+    environment:
+      API_URL: http://api:8000
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_LINKS: ${TELEGRAM_LINKS:-}
+    volumes: ["./data/users.yaml:/app/data/users.yaml:ro"]
+    networks: [interne, sortie]
+    depends_on: {api: {condition: service_healthy}}
+
+  # --- tâches de préparation, lancées à la main ---
+  modeles:
+    image: ollama/ollama:0.40.25
+    profiles: [preparation]
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama serve & sleep 5; ollama pull ${OLLAMA_MODEL:-qwen2.5:3b} && ollama pull ${VLM_MODEL:-qwen2.5vl:3b}"]
+    volumes: ["ollama:/root/.ollama"]
+    networks: [sortie]
+
+  preparation:
+    <<: *app
+    profiles: [preparation]
+    restart: "no"
+    command: ["sh", "-c", "python scripts/download_models.py && python -m maintidoc.ingestion.pipeline ingest && (test -f data/maintenance.db || python -m maintidoc.maintenance.seed)"]
+    environment: {<<: *reglages}
+    volumes: ["./data:/app/data", "./models:/app/models:ro", "hf:/modeles"]
+    networks: [interne, sortie]
+    depends_on: [qdrant]
+
+networks:
+  interne: {internal: true}
+  sortie: {}
+
+volumes:
+  qdrant:
+  ollama:
+  hf:

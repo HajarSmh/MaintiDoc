@@ -1,6 +1,6 @@
 """Workflow agentique LangGraph.
 
- vérifier les accès -> analyser la demande -> rechercher les sources -> consulter l'historique (MCP)
+ vérifier les accès -> regarder la photo (VLM) -> analyser la demande -> rechercher les sources -> consulter l'historique (MCP)
  -> construire la réponse -> [préparer un ticket -> ATTENDRE L'APPROBATION HUMAINE -> créer le ticket (MCP)]
 
 Garde-fous structurels :
@@ -8,7 +8,8 @@ Garde-fous structurels :
   jeton d'approbation (que seule l'API peut émettre) ; le serveur MCP le revérifie ;
 - budgets par demande : appels MCP, appels au modèle, temps de traitement automatique (l'attente humaine n'en fait pas partie) ;
 - les outils sont appelés par le code, jamais sur décision du LLM : une instruction cachée dans un document ou dans une
-  réponse d'outil ne peut déclencher aucun appel.
+  réponse d'outil ne peut déclencher aucun appel ;
+- la photo n'entre jamais dans l'état : seule son observation typée (vision/analyzer.py) y figure.
 """
 import functools
 import time
@@ -20,7 +21,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from ..config import settings
+from ..rag import safety
 from ..rag.chain import MAX_LLM_ATTEMPTS
+from ..vision import merge as merge_mod
+from ..vision.analyzer import VisionError
 from . import intent as intent_mod
 from . import ticket as ticket_mod
 from .mcp_client import McpToolError
@@ -37,6 +41,8 @@ class AgentState(TypedDict, total=False):
     want_open_tickets: bool
     want_ticket: bool
     conditional: bool
+    query: str                       # question documentaire, complétée par la photo
+    visual: dict | None              # observation typée de la photo
     answer: dict | None
     history: list | None
     open_tickets: list | None
@@ -90,8 +96,10 @@ def decide_draft(state: AgentState) -> tuple[bool, str | None]:
     return True, None
 
 
-def build_agent(chain, tools_factory, draft_chain=None, checkpointer=None) -> "Agent":
-    """chain : RagChain ; tools_factory(jeton_utilisateur) -> outils MCP ; draft_chain : LLM de rédaction (optionnel)."""
+def build_agent(chain, tools_factory, draft_chain=None, checkpointer=None, vision=None) -> "Agent":
+    """chain : RagChain ; tools_factory(jeton_utilisateur) -> outils MCP ; draft_chain : LLM de rédaction (optionnel) ;
+    vision : VisionAnalyzer (optionnel)."""
+    answer_cost = getattr(chain, "max_llm_calls", MAX_LLM_ATTEMPTS)
 
     def tools_for(config: RunnableConfig):
         return tools_factory(config["configurable"]["user_token"])
@@ -104,28 +112,55 @@ def build_agent(chain, tools_factory, draft_chain=None, checkpointer=None) -> "A
         return {}
 
     @_step
+    def look(state, config):
+        photo = config["configurable"].get("photo")
+        if photo is None:
+            return {}
+        notes = list(state.get("notes", []))
+        if vision is None:
+            return {"notes": notes + ["Photo non analysée : l'analyse d'image est désactivée."]}
+        calls = state.get("llm_calls", 0) + 1
+        try:
+            return {"visual": vision.analyze(photo).model_dump(), "llm_calls": calls}
+        except VisionError as exc:
+            return {"notes": notes + [f"Photo non prise en compte : {exc}."], "llm_calls": calls}
+
+    @_step
     def analyze(state, config):
+        if safety.risky(state["question"]):
+            return {"halt": True, "status": "abstained", "message": safety.MESSAGE}
         found = intent_mod.analyze_request(state["question"])
         out = {"equipment_id": found.equipment_id, "family": state.get("family") or found.family,
                "want_history": found.want_history, "want_open_tickets": found.want_open_tickets,
                "want_ticket": found.want_ticket, "conditional": found.conditional}
         if found.ambiguous:
             return out | _clarify("Plusieurs équipements sont cités : " + ", ".join(found.candidates) + ".")
+        if state.get("visual"):
+            merged = merge_mod.merge(state["question"], found, state["visual"])
+            out |= {"equipment_id": merged.equipment_id, "query": merged.query,
+                    "notes": list(state.get("notes", [])) + merged.notes}
+            if merged.equipment_id:
+                out["family"] = state.get("family") or intent_mod.FAMILY.get(merged.equipment_id[0])
+            if merged.clarify:
+                message, asked = merged.clarify
+                return out | {"halt": True, "status": "needs_clarification", "message": message,
+                              "clarification_question": asked}
+            return out
         if (found.want_history or found.want_open_tickets or found.want_ticket) and not found.equipment_id:
             return out | _clarify("Aucun équipement n'est identifié dans votre demande.")
         return out
 
     @_step
     def search(state, config):
-        if settings.max_llm_calls - state.get("llm_calls", 0) < MAX_LLM_ATTEMPTS:
+        if settings.max_llm_calls - state.get("llm_calls", 0) < answer_cost:
             return {"halt": True, "status": "budget_exceeded", "message": "Budget d'appels au modèle atteint."}
         # La recherche ne reçoit que la partie documentaire : « consulte l'historique, prépare un ticket » la fausserait.
-        answer = chain.answer(intent_mod.documentary_query(state["question"]), state["user"]["groups"],
-                              state.get("family"))
+        answer = chain.answer(state.get("query") or intent_mod.documentary_query(state["question"]),
+                              state["user"]["groups"], state.get("family"))
         meta = answer.meta or {}
         called_llm = meta.get("top_score") is not None and meta["top_score"] >= meta.get("min_score", 0.0)
         return {"answer": answer.model_dump(mode="json"),
-                "llm_calls": state.get("llm_calls", 0) + (MAX_LLM_ATTEMPTS if called_llm else 0)}
+                "llm_calls": state.get("llm_calls", 0) + (answer_cost if called_llm else 0)}
 
     @_step
     def consult(state, config):
@@ -177,7 +212,8 @@ def build_agent(chain, tools_factory, draft_chain=None, checkpointer=None) -> "A
         use_llm = draft_chain is not None and state.get("llm_calls", 0) + 1 <= settings.max_llm_calls
         proposal, attempted = ticket_mod.build_draft(
             draft_chain if use_llm else None, state["equipment_id"], state["question"], state.get("answer"),
-            state.get("history"), state.get("open_tickets"))
+            state.get("history"), state.get("open_tickets"),
+            observation=merge_mod.describe(state["visual"]) if state.get("visual") else None)
         return {"draft": proposal, "status": "awaiting_approval", "llm_calls": state.get("llm_calls", 0) + int(attempted)}
 
     def approval(state, config):
@@ -225,12 +261,12 @@ def build_agent(chain, tools_factory, draft_chain=None, checkpointer=None) -> "A
         return {"approve": "create_ticket", "edit": "apply_edit"}.get((state.get("decision") or {}).get("action"), "cancel")
 
     builder = StateGraph(AgentState)
-    for name, fn in (("check_access", check_access), ("analyze", analyze), ("search", search), ("consult", consult),
+    for name, fn in (("check_access", check_access), ("look", look), ("analyze", analyze), ("search", search), ("consult", consult),
                      ("compose", compose), ("draft", draft), ("approval", approval), ("apply_edit", apply_edit),
                      ("create_ticket", create_ticket), ("cancel", cancel)):
         builder.add_node(name, fn)
     builder.add_edge(START, "check_access")
-    for a, b in (("check_access", "analyze"), ("analyze", "search"), ("search", "consult"), ("consult", "compose"),
+    for a, b in (("check_access", "look"), ("look", "analyze"), ("analyze", "search"), ("search", "consult"), ("consult", "compose"),
                  ("draft", "approval"), ("apply_edit", "approval"), ("create_ticket", END), ("cancel", END)):
         builder.add_edge(a, b)
     builder.add_conditional_edges("compose", after_compose, {"draft": "draft", END: END})
@@ -247,11 +283,16 @@ class Agent:
     def _config(run_id: str, user_token: str) -> dict:
         return {"configurable": {"thread_id": run_id, "user_token": user_token}}
 
-    def start(self, run_id: str, question: str, user: dict, family: str | None = None) -> dict:
+    def start(self, run_id: str, question: str, user: dict, family: str | None = None,
+              photo: bytes | None = None) -> dict:
+        """photo : JPEG déjà validé et nettoyé (vision.analyzer.prepare_image) ; elle n'est pas conservée."""
         safe_user = {"id": user["id"], "groups": list(user.get("groups", [])), "sites": list(user.get("sites", []))}
         state = {"question": question, "user": safe_user, "family": family, "notes": [],
                  "mcp_calls": 0, "llm_calls": 0, "auto_elapsed": 0.0, "edits": 0}
-        return self.graph.invoke(state, self._config(run_id, user["token"]))
+        config = self._config(run_id, user["token"])
+        if photo is not None:
+            config["configurable"]["photo"] = photo
+        return self.graph.invoke(state, config)
 
     def resume(self, run_id: str, decision: dict, user_token: str) -> dict:
         return self.graph.invoke(Command(resume=decision), self._config(run_id, user_token))

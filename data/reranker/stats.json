@@ -1,0 +1,99 @@
+{
+  "total": 960,
+  "skipped_facts": 0,
+  "documents": {
+    "train": [
+      "manuel_pompe_p102",
+      "manuel_pompe_p103",
+      "manuel_pompe_p105",
+      "manuel_pompe_p106",
+      "manuel_pompe_p107",
+      "manuel_pompe_p108",
+      "manuel_pompe_p110",
+      "manuel_pompe_p111",
+      "manuel_pompe_p113",
+      "manuel_pompe_p114",
+      "manuel_pompe_p116",
+      "manuel_pompe_p117",
+      "manuel_compresseur_c202",
+      "manuel_compresseur_c203",
+      "manuel_compresseur_c205",
+      "manuel_compresseur_c206",
+      "manuel_compresseur_c207",
+      "manuel_compresseur_c208",
+      "manuel_compresseur_c210",
+      "manuel_compresseur_c211",
+      "manuel_compresseur_c213",
+      "manuel_compresseur_c214",
+      "manuel_compresseur_c216",
+      "manuel_compresseur_c217"
+    ],
+    "val": [
+      "manuel_pompe_p104",
+      "manuel_pompe_p112",
+      "manuel_pompe_p115",
+      "manuel_compresseur_c204",
+      "manuel_compresseur_c212",
+      "manuel_compresseur_c215"
+    ],
+    "test": [
+      "manuel_pompe_p101",
+      "manuel_pompe_p109",
+      "manuel_pompe_p118",
+      "manuel_compresseur_c201",
+      "manuel_compresseur_c209",
+      "manuel_compresseur_c218"
+    ]
+  },
+  "train": {
+    "n": 720,
+    "kinds": {
+      "signification": 144,
+      "seuil": 144,
+      "action": 144,
+      "filtre": 72,
+      "vidange": 72,
+      "puissance": 72,
+      "panneau": 72
+    },
+    "negatives": {
+      "autre_modele": 240,
+      "autre_famille": 240,
+      "autre_page": 240
+    }
+  },
+  "val": {
+    "n": 120,
+    "kinds": {
+      "signification": 24,
+      "seuil": 24,
+      "action": 24,
+      "filtre": 12,
+      "vidange": 12,
+      "puissance": 12,
+      "panneau": 12
+    },
+    "negatives": {
+      "autre_page": 42,
+      "autre_modele": 38,
+      "autre_famille": 40
+    }
+  },
+  "test": {
+    "n": 120,
+    "kinds": {
+      "signification": 24,
+      "seuil": 24,
+      "action": 24,
+      "filtre": 12,
+      "vidange": 12,
+      "puissance": 12,
+      "panneau": 12
+    },
+    "negatives": {
+      "autre_page": 42,
+      "autre_modele": 38,
+      "autre_famille": 40
+    }
+  }
+}

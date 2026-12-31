@@ -30,6 +30,16 @@ class Settings:
     llm_timeout: float = float(os.getenv("LLM_TIMEOUT", "300"))
     llm_num_ctx: int = int(os.getenv("LLM_NUM_CTX", "4096"))
     llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "512"))
+    answer_prompt: str = os.getenv("ANSWER_PROMPT", "answer_v1")            # retour arrière : changer cette valeur
+    evidence_check: bool = os.getenv("EVIDENCE_CHECK", "0") == "1"         # 2e lecture par le LLM (coûteuse sur CPU)
+    # --- analyse de photo (VLM) ---
+    enable_vlm: bool = os.getenv("ENABLE_VLM", "1") == "1"
+    vlm_model: str = os.getenv("VLM_MODEL", "qwen2.5vl:3b")                # sur GPU 24 Go : qwen2.5vl:7b
+    vlm_num_ctx: int = int(os.getenv("VLM_NUM_CTX", "4096"))
+    vlm_max_side: int = int(os.getenv("VLM_MAX_SIDE", "896"))              # côté maximal de l'image, en pixels
+    # --- reranker (vide = désactivé) : nom Hugging Face ou dossier local du modèle adapté ---
+    reranker_model: str = os.getenv("RERANKER_MODEL", "")
+    rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "20"))
     # --- recherche / abstention ---
     top_k: int = int(os.getenv("TOP_K", "5"))
     min_score: float = float(os.getenv("MIN_SCORE", "0.62"))   # PROVISOIRE : à calibrer (voir rapport)
@@ -44,6 +54,8 @@ class Settings:
     # --- API ---
     users_file: str = os.getenv("USERS_FILE", "data/users.yaml")
     prompts_dir: str = os.getenv("PROMPTS_DIR", "prompts")
+    index_info: str = os.getenv("INDEX_INFO", "data/index_info.json")      # version de l'index, écrite à l'ingestion
+    quota_per_hour: int = int(os.getenv("QUOTA_PER_HOUR", "60"))           # demandes au modèle par utilisateur
 
 
 settings = Settings()

@@ -1,8 +1,8 @@
 [project]
 name = "maintidoc"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.10"
-# Versions à figer (pip freeze > requirements.lock) une fois l'environnement validé.
+# Versions exactes figées dans uv.lock (installation reproductible : uv sync --frozen).
 dependencies = [
   "pymupdf>=1.24",
   "pytesseract>=0.3.10",
@@ -18,11 +18,14 @@ dependencies = [
   "langchain-ollama>=0.2",
   "langgraph>=0.2",
   "mcp>=1.2",
+  "prometheus-client>=0.20",
+  "httpx>=0.27",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx"]
 ui = ["streamlit>=1.35", "requests"]
+mlops = ["mlflow>=3"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,21 @@
+# Environnement et caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets : seul .env.example est versionné
+.env
+
+# Données reconstruites par les scripts
+qdrant_local/
+qdrant_storage/
+data/index_info.json
+models/
+
+# Suivi des expériences
+mlflow.db
+mlruns/
+mlartifacts/

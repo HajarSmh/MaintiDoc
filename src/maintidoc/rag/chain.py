@@ -12,7 +12,8 @@ from pydantic import ValidationError
 
 from ..config import settings
 from ..schemas import AnswerOut, Citation, LLMOut
-from . import retriever
+from ..versions import index_version
+from . import retriever, safety
 from .citations import has_access, normalize_sid, unsupported_numbers
 
 NO_SOURCE_MSG = "Aucune source accessible ne permet de répondre avec une pertinence suffisante."
@@ -48,23 +49,37 @@ def _extract_json(raw: str) -> str:
 
 
 class RagChain:
-    def __init__(self, llm=None, prompt_name: str = "answer_v1", min_score: float | None = None):
+    def __init__(self, llm=None, prompt_name: str | None = None, min_score: float | None = None,
+                 reranker=None, evidence=None):
+        """reranker / evidence : étapes facultatives (rag/reranker.py, rag/evidence.py), absentes si None."""
         if llm is None:
             from .llm import make_llm
             llm = make_llm()
-        cfg = load_prompt(prompt_name)
+        self.reranker, self.evidence = reranker, evidence
+        cfg = load_prompt(prompt_name or settings.answer_prompt)
         self.prompt_version = cfg["version"]
         self.min_score = settings.min_score if min_score is None else min_score
         self.chain = (ChatPromptTemplate.from_messages([("system", cfg["system"]), ("human", cfg["user"])])
                       | llm | StrOutputParser())
 
+    @property
+    def max_llm_calls(self) -> int:
+        """Nombre maximal d'appels au modèle pour une réponse (budget de l'agent)."""
+        return MAX_LLM_ATTEMPTS + (1 if self.evidence else 0)
+
     # ------------------------------------------------------------------ API --
     def answer(self, question: str, user_groups: list[str], family: str | None = None) -> AnswerOut:
         t0 = time.perf_counter()
-        text_passages = retriever.retrieve(question, user_groups, family)
+        if safety.risky(question):
+            return self._abstain(safety.MESSAGE, {"prompt_version": self.prompt_version, "top_score": None,
+                                                  "refused": "safety", "retrieved": []}, t0)
+        pool = max(settings.rerank_candidates, settings.top_k) if self.reranker else settings.top_k
+        text_passages = retriever.retrieve(question, user_groups, family, k=pool)
         meta = {
             "prompt_version": self.prompt_version, "llm_model": settings.llm_model,
             "embed_model": settings.embed_model, "min_score": self.min_score,
+            "reranker": self.reranker.version if self.reranker else None, "index_version": index_version(),
+            "evidence_prompt": self.evidence.version if self.evidence else None,
             "top_score": round(text_passages[0].score, 3) if text_passages else None,
             "retrieved": self._retrieved(text_passages),
         }
@@ -73,7 +88,9 @@ class RagChain:
             return self._abstain(NO_SOURCE_MSG, meta, t0)
 
         visual = retriever.corroborated(text_passages, retriever.retrieve_visual(question, user_groups, family))
-        passages = retriever.fuse(text_passages, visual)
+        passages = retriever.fuse(text_passages, visual, k=pool)
+        if self.reranker:       # le reclassement vient APRÈS la fusion et décide des passages transmis au modèle
+            passages = self.reranker.rerank(question, passages, settings.top_k)
         meta["retrieved"] = self._retrieved(passages)
 
         ids = ", ".join(p.sid for p in passages)
@@ -101,7 +118,8 @@ class RagChain:
     def _retrieved(passages) -> list[dict]:
         return [dict(sid=p.sid, document_id=p.payload["document_id"], page=p.payload["page"],
                      element_id=p.payload["element_id"], type=p.payload["type"], modality=p.modality,
-                     score=round(p.score, 3)) for p in passages]
+                     score=round(p.score, 3),
+                     **({} if p.rerank_score is None else {"rerank_score": round(p.rerank_score, 4)})) for p in passages]
 
     @staticmethod
     def _resolve(out: LLMOut, passages, user_groups):
@@ -142,8 +160,17 @@ class RagChain:
             return self._abstain(
                 "La réponse générée n'a pas pu être vérifiée par les sources citées ; elle n'est pas affichée.",
                 meta, t0, uncertainties=[f"Valeurs absentes des sources citées : {', '.join(bad)}"])
+        uncertainties = list(out.uncertainties)
+        if self.evidence:
+            verdict = self.evidence.check(question, out.answer, format_context(valid))
+            meta["evidence_supported"] = verdict.supported if verdict else None
+            if verdict is None:
+                uncertainties.append("Le contrôle automatique du soutien par les sources n'a pas abouti.")
+            elif not verdict.supported:
+                return self._abstain("Réponse écartée : les sources citées ne soutiennent pas toutes ses affirmations.",
+                                     meta, t0, uncertainties=["Consultez directement les documents récupérés."])
         return self._finish(AnswerOut(status="answered", answer=out.answer, citations=self._cites(valid),
-                                      uncertainties=out.uncertainties), meta, t0)
+                                      uncertainties=uncertainties), meta, t0)
 
     @staticmethod
     def _cites(passages) -> list[Citation]:

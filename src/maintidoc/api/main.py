@@ -1,6 +1,4 @@
-
 import logging
-from functools import lru_cache
 from pathlib import Path
 
 import httpx
@@ -14,13 +12,16 @@ from ..index import qdrant_store
 from ..rag import retriever
 from ..rag.chain import RagChain
 from ..schemas import AnswerOut
-from . import auth
-from . import agent_routes  # noqa: E402
-
+from ..util import once
+from ..versions import index_version
+from . import agent_routes, auth, limits, observability
+from .uploads import read_upload
 
 log = logging.getLogger("maintidoc.api")
 
-app = FastAPI(title="MaintiDoc", version="0.1.0")
+observability.setup_logging()
+app = FastAPI(title="MaintiDoc", version="0.2.0")
+app.middleware("http")(observability.observe)
 
 
 class AskIn(BaseModel):
@@ -28,9 +29,11 @@ class AskIn(BaseModel):
     equipment_family: str | None = None
 
 
-@lru_cache(maxsize=1)
+@once
 def get_chain() -> RagChain:
-    return RagChain()
+    from ..rag.evidence import EvidenceChecker
+    from ..rag.reranker import get_reranker
+    return RagChain(reranker=get_reranker(), evidence=EvidenceChecker() if settings.evidence_check else None)
 
 
 def figures_root() -> Path:
@@ -42,10 +45,25 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/metrics", include_in_schema=False)
+def metrics():
+    """Format Prometheus. À n'exposer que sur le réseau interne (voir docker-compose.yml)."""
+    return observability.metrics()
+
+
+@app.get("/version")
+def version(user: dict = Depends(auth.current_user)):
+    """Versions en service : à noter avec chaque série de mesures, et à comparer après un retour en arrière."""
+    return {"api": app.version, "llm_model": settings.llm_model, "vlm_model": settings.vlm_model if settings.enable_vlm else None,
+            "embed_model": settings.embed_model, "answer_prompt": settings.answer_prompt,
+            "reranker": settings.reranker_model or None, "evidence_check": settings.evidence_check,
+            "index_version": index_version()}
+
+
 @app.post("/ask", response_model=AnswerOut)
 def ask(
     body: AskIn,
-    user: dict = Depends(auth.current_user),
+    user: dict = Depends(limits.limited_user),
     chain: RagChain = Depends(get_chain),
 ):
     try:
@@ -74,6 +92,7 @@ def ask(
             detail=f"Erreur du modèle local : {exc}",
         )
 
+    observability.OUTCOMES.labels("question", result.status).inc()
     # Journal technique : aucun contenu de question ni de réponse.
     log.info(
         "ask user=%s status=%s top_score=%s latency_ms=%s cited=%s",
@@ -157,25 +176,14 @@ def open_element_image(
 def search_by_image(
     file: UploadFile = File(...),
     equipment_family: str | None = None,
-    user: dict = Depends(auth.current_user),
+    user: dict = Depends(limits.limited_user),
 ):
     """
     Recherche visuelle : une photo est comparée (CLIP)
     aux figures et schémas accessibles.
     """
 
-    limit = settings.max_upload_mb * 1024 * 1024
-
-    data = file.file.read(limit + 1)
-
-    if len(data) > limit:
-        raise HTTPException(
-            status_code=413,
-            detail=(
-                f"Image trop volumineuse "
-                f"(maximum {settings.max_upload_mb} Mo)."
-            ),
-        )
+    data = read_upload(file, settings.max_upload_mb)
 
     try:
         passages = retriever.retrieve_by_image(

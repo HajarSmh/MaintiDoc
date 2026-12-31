@@ -124,3 +124,14 @@ def test_switching_user_discards_the_draft_of_the_previous_user():
         assert not [b for b in at.button if b.label == "Approuver ce contenu"]
     finally:
         patcher.stop()
+
+
+def test_visual_observation_is_shown_apart_from_the_sources():
+    seen = AWAITING | {"status": "answered", "proposed_action": None,
+                       "visual": {"legible": True, "equipment_id": "P-101", "lit": ["orange"], "issues": ["reflet"]}}
+    at, _, patcher = open_agent_draft({"/agent/ask": Resp(seen)})
+    try:
+        assert not at.exception and any("à confirmer" in s.value for s in at.subheader)
+        assert any("Plaque lue : P-101" in m.value and "orange" in m.value for m in at.markdown)
+    finally:
+        patcher.stop()

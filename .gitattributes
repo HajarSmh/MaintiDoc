@@ -1,0 +1,3 @@
+# Les scripts exécutés dans un conteneur Linux doivent garder des fins de ligne LF, même sous Windows.
+Dockerfile text eol=lf
+*.sh text eol=lf

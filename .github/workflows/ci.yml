@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install uv
+      - name: OCR
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
+      - name: Dépendances figées (torch CPU)
+        run: |
+          uv venv
+          uv export --frozen --no-emit-project --no-hashes | grep -E '^torch==' > torch.txt
+          uv export --frozen --no-emit-project --no-hashes --extra dev --extra ui --prune torch -o requirements.txt
+          uv pip install -r torch.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          uv pip install -r requirements.txt
+      - name: Tests unitaires, d'intégration et de sécurité
+        run: .venv/bin/python -m pytest -q
+      - name: Configuration Docker Compose
+        run: MAINTIDOC_APPROVAL_SECRET=ci docker compose --profile telegram --profile preparation config -q
+
+  securite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Secrets dans l'historique Git
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Vulnérabilités connues des dépendances
+        run: |
+          pip install uv pip-audit
+          uv export --frozen --no-emit-project --no-hashes --extra ui -o requirements.txt
+          pip-audit -r requirements.txt --no-deps --disable-pip

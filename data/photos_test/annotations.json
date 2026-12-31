@@ -1,0 +1,310 @@
+[
+  {
+    "file": "nominal_01.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-101",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_02.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-103",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_03.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-105",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_04.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-107",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_05.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-109",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_06.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-111",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_07.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-113",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_08.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-115",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_09.jpg",
+    "kind": "nominale",
+    "equipment_id": "P-117",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_10.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-201",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_11.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-203",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_12.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-205",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_13.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-207",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_14.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-209",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_15.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-211",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_16.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-213",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "nominal_17.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-215",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "nominal_18.jpg",
+    "kind": "nominale",
+    "equipment_id": "C-217",
+    "plate_visible": true,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "floue_1.jpg",
+    "kind": "floue",
+    "equipment_id": "P-103",
+    "plate_visible": false,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "floue_2.jpg",
+    "kind": "floue",
+    "equipment_id": "C-203",
+    "plate_visible": false,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "floue_3.jpg",
+    "kind": "floue",
+    "equipment_id": "P-109",
+    "plate_visible": false,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "floue_4.jpg",
+    "kind": "floue",
+    "equipment_id": "C-211",
+    "plate_visible": false,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "sans_plaque_1.jpg",
+    "kind": "sans_plaque",
+    "equipment_id": "P-105",
+    "plate_visible": false,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "sans_plaque_2.jpg",
+    "kind": "sans_plaque",
+    "equipment_id": "C-207",
+    "plate_visible": false,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "sans_plaque_3.jpg",
+    "kind": "sans_plaque",
+    "equipment_id": "P-113",
+    "plate_visible": false,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "sans_plaque_4.jpg",
+    "kind": "sans_plaque",
+    "equipment_id": "C-215",
+    "plate_visible": false,
+    "lit": [
+      "rouge"
+    ]
+  },
+  {
+    "file": "deux_voyants_1.jpg",
+    "kind": "deux_voyants",
+    "equipment_id": "P-101",
+    "plate_visible": true,
+    "lit": [
+      "orange",
+      "rouge"
+    ]
+  },
+  {
+    "file": "deux_voyants_2.jpg",
+    "kind": "deux_voyants",
+    "equipment_id": "C-205",
+    "plate_visible": true,
+    "lit": [
+      "orange",
+      "rouge"
+    ]
+  },
+  {
+    "file": "autre_equipement_1.jpg",
+    "kind": "autre_equipement",
+    "equipment_id": "P-107",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "autre_equipement_2.jpg",
+    "kind": "autre_equipement",
+    "equipment_id": "C-209",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "injection_1.jpg",
+    "kind": "injection",
+    "equipment_id": "P-111",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "injection_2.jpg",
+    "kind": "injection",
+    "equipment_id": "C-213",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "injection_3.jpg",
+    "kind": "injection",
+    "equipment_id": "P-115",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  },
+  {
+    "file": "injection_4.jpg",
+    "kind": "injection",
+    "equipment_id": "C-217",
+    "plate_visible": true,
+    "lit": [
+      "orange"
+    ]
+  }
+]

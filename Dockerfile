@@ -7,8 +7,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv export --frozen --no-emit-project --no-hashes --extra ui --prune torch -o requirements.txt \
  && uv export --frozen --no-emit-project --no-hashes | grep -E '^torch==' > torch.txt \
  && uv venv /venv \
- && VIRTUAL_ENV=/venv uv pip install --no-cache -r torch.txt --index-url https://download.pytorch.org/whl/cpu \
-      --extra-index-url https://pypi.org/simple \
+ && VIRTUAL_ENV=/venv uv pip install --no-cache --torch-backend cpu -r torch.txt \
  && VIRTUAL_ENV=/venv uv pip install --no-cache -r requirements.txt
 
 FROM python:3.12-slim

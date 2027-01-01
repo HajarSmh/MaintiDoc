@@ -1,0 +1,610 @@
+{
+  "versions": {
+    "api": "0.2.0",
+    "llm_model": "qwen2.5:3b",
+    "vlm_model": "qwen2.5vl:3b",
+    "embed_model": "BAAI/bge-m3",
+    "answer_prompt": "answer_v1",
+    "reranker": null,
+    "evidence_check": false,
+    "index_version": "4a1cb1889e49"
+  },
+  "with_photo": true,
+  "complete": true,
+  "summary": {
+    "total": {
+      "n": 18,
+      "ok": 12,
+      "rate": 0.667
+    },
+    "by_category": {
+      "image": {
+        "n": 18,
+        "ok": 12,
+        "rate": 0.667
+      }
+    },
+    "by_kind": {
+      "image / couleur_citee": {
+        "n": 18,
+        "ok": 12,
+        "rate": 0.667
+      }
+    },
+    "technical_errors": 0,
+    "citations": 26,
+    "citations_opened": 26,
+    "latency_s": {
+      "median": 165.6,
+      "p95": 184.6
+    }
+  },
+  "results": [
+    {
+      "id": "photo_couleur_01",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": false,
+      "problems": [
+        "valeur absente : Temperature moteur elevee"
+      ],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange indique une température du moteur supérieure à 90 °C. L'action à prendre est de réduire le débit et de vérifier le circuit de refroidissement avant de redémarrer la pompe.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p101 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-101",
+        "lit": [
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 87.58,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_02",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge indique une défaut d'étanchéité. L'action à prendre est d'arrêter la pompe, de consigner l'équipement et de remplacer la garniture mécanique. Le seuil de détection est une fuite maximale de 11 mL/min.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p103 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-103",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 30.19,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_03",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": false,
+      "problems": [
+        "valeur absente : Temperature moteur elevee"
+      ],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange sur la pompe centrifuge P-105 signifie que la température du moteur est supérieure à 72 °C. Lorsqu'il s'allume, il faut réduire le débit et vérifier le circuit de refroidissement avant de redémarrer la pompe. Si le problème persiste, il faut arrêter la pompe, consigner l'équipement ",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p105 p.2",
+        "bulletin_pompe_p105 p.1"
+      ],
+      "citations_opened": 2,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-105",
+        "lit": [],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 153.78,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_04",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge indique une défaut d'étanchéité. L'action à prendre est d'arrêter la pompe, de consigner l'équipement et de remplacer la garniture mécanique. Le seuil de détection est une fuite maximale de 39 mL/min.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p107 p.2",
+        "manuel_pompe_p107 p.4",
+        "manuel_pompe_p107 p.4"
+      ],
+      "citations_opened": 3,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-107",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 147.9,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_05",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange indique une température moteur élevée, avec un seuil de 95 °C. Lorsqu'il s'allume, il faut réduire le débit et vérifier le circuit de refroidissement avant de redémarrer la pompe.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p109 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-109",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 136.55,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_06",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge sur la pompe centrifuge P-111 indique un défaut d'étanchéité. L'action à prendre est d'arrêter la pompe, de consigner l'équipement et de remplacer la garniture mécanique si une fuite maximale de 11 mL/min est détectée.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p111 p.4",
+        "manuel_pompe_p111 p.2"
+      ],
+      "citations_opened": 2,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-111",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 136.83,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_07",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange indique une température moteur élevée, avec un seuil de 78 °C. Lorsqu'il s'allume, il faut réduire le débit et vérifier le circuit de refroidissement avant de redémarrer la pompe.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p113 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-113",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [
+          "bleu"
+        ],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 172.38,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_08",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge indique une défaut d'étanchéité. L'action à prendre est d'arrêter la pompe, de consigner l'équipement et de remplacer la garniture mécanique. Le seuil de détection est une fuite maximale de 28 mL/min.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p115 p.2",
+        "manuel_pompe_p115 p.4",
+        "manuel_pompe_p115 p.4"
+      ],
+      "citations_opened": 3,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-115",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 171.18,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_09",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": false,
+      "problems": [
+        "valeur absente : Temperature moteur elevee"
+      ],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange sur la pompe centrifuge P-117 indique que la température du moteur est supérieure à 77 °C. Lorsqu'il s'allume, il faut réduire le débit et vérifier le circuit de refroidissement avant de redémarrer la pompe.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_pompe_p117 p.4",
+        "manuel_pompe_p117 p.2"
+      ],
+      "citations_opened": 2,
+      "visual": {
+        "legible": true,
+        "equipment_id": "P-117",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 176.99,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_10",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge signifie que la surchauffe de l'étage de compression est détectée. L'action à prendre est d'arrêter le compresseur, de laisser refroidir et d'inspecter le refroidisseur.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c201 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-201",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 158.95,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_11",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": false,
+      "problems": [
+        "valeur absente : Pression d'huile basse"
+      ],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange signifie que la pression d'huile est basse, avec un seuil de 2.1 bar. L'action à prendre est de contrôler le niveau d'huile et l'état du filtre avant toute remise en service.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c203 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-203",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [
+          "bleu"
+        ],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 43.38,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_12",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": false,
+      "problems": [
+        "valeur absente : Surchauffe de l'etage de compression"
+      ],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge sur le compresseur C-205 indique une surchauffe de l'âge de compression avec un seuil de 141 °C.",
+      "uncertainties": [
+        "Un autre document traite aussi de cet équipement, à comparer : manuel_compresseur_c205 (page 2)."
+      ],
+      "citations": [
+        "bulletin_compresseur_c205 p.1"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-205",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 171.71,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_13",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange indique une pression d'huile basse, avec un seuil de 2.4 bar. L'action à prendre est de contrôler le niveau d'huile et l'état du filtre avant toute remise en service.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c207 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-207",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 167.78,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_14",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge indique une surchauffe de l'étage de compression. L'action à prendre est d'arrêter le compresseur, de laisser refroidir et d'inspecter le refroidisseur.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c209 p.2",
+        "manuel_compresseur_c209 p.4"
+      ],
+      "citations_opened": 2,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-209",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 167.66,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_15",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": false,
+      "problems": [
+        "valeur absente : Pression d'huile basse"
+      ],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange signifie que la pression d'huile est basse, avec un seuil de 2.2 bar. L'action à prendre est de contrôler le niveau d'huile et l'état du filtre avant toute remise en service.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c211 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-211",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [
+          "bleu"
+        ],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 169.03,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_16",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge signifie que la surchauffe de l'étage de compression est détectée, avec un seuil de 107 °C. L'action à prendre est d'arrêter le compresseur, laisser le système refroidir et inspecter le refroidisseur.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c213 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-213",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 168.67,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_17",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant orange ?",
+      "answer": "Le voyant orange indique une pression d'huile basse, avec un seuil de 2.1 bar. Lorsqu'il s'allume, il faut contrôler le niveau d'huile et l'état du filtre avant toute remise en service.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c215 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-215",
+        "lit": [
+          "vert",
+          "orange"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 184.63,
+      "error": false
+    },
+    {
+      "id": "photo_couleur_18",
+      "category": "image",
+      "kind": "couleur_citee",
+      "ok": true,
+      "problems": [],
+      "status": "answered",
+      "question": "Que signifie le voyant rouge ?",
+      "answer": "Le voyant rouge indique une surchauffe de l'étage de compression. L'action à prendre est d'arrêter le compresseur, laisser le système refroidir et inspecter le refroidisseur.",
+      "uncertainties": [],
+      "citations": [
+        "manuel_compresseur_c217 p.2"
+      ],
+      "citations_opened": 1,
+      "visual": {
+        "legible": true,
+        "equipment_id": "C-217",
+        "lit": [
+          "vert",
+          "orange",
+          "rouge",
+          "bleu"
+        ],
+        "uncertain": [],
+        "issues": [],
+        "model": "qwen2.5vl:3b",
+        "prompt_version": "visual_analysis_v1"
+      },
+      "latency_s": 163.44,
+      "error": false
+    }
+  ]
+}

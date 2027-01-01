@@ -158,7 +158,7 @@ def build_agent(chain, tools_factory, draft_chain=None, checkpointer=None, visio
         answer = chain.answer(state.get("query") or intent_mod.documentary_query(state["question"]),
                               state["user"]["groups"], state.get("family"))
         meta = answer.meta or {}
-        called_llm = meta.get("top_score") is not None and meta["top_score"] >= meta.get("min_score", 0.0)
+        called_llm = not meta.get("llm_skipped") and meta.get("top_score") is not None and meta["top_score"] >= meta.get("min_score", 0.0)
         return {"answer": answer.model_dump(mode="json"),
                 "llm_calls": state.get("llm_calls", 0) + (answer_cost if called_llm else 0)}
 

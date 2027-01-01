@@ -1,0 +1,998 @@
+[
+  {
+    "id": "v001",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 58167,
+    "style": "symptome",
+    "top_score": 0.509,
+    "question": "La garniture de P-104 suinte, quelle fuite reste admissible ?",
+    "answer": "Les sources fournies ne mentionnent pas de fuite admissible pour une garniture de P-104. La source S1 indique que la fuite maximale autorisée est de 32 mL/min pour une défaut d'étanchéité, mais elle n",
+    "cited": []
+  },
+  {
+    "id": "v002",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 16541,
+    "style": "symptome",
+    "top_score": 0.538,
+    "question": "Moteur brûlant au toucher sur P-104, quelle température ne pas dépasser ?",
+    "answer": "Le seuil de température moteur élevé est de 88 °C. Si le moteur de la pompe centrifuge P-104 est touché et que vous constatez une température supérieure à 88 °C, il est recommandé de réduire le débit ",
+    "cited": [
+      "manuel_pompe_p104 p.2"
+    ]
+  },
+  {
+    "id": "v003",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 11122,
+    "style": "sans_tiret",
+    "top_score": 0.597,
+    "question": "P104 filtre heures",
+    "answer": "Le filtre de la pompe centrifuge P-104 doit être remplacé toutes les 500 heures de fonctionnement.",
+    "cited": [
+      "manuel_pompe_p104 p.3"
+    ]
+  },
+  {
+    "id": "v004",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 21398,
+    "style": "sans_tiret",
+    "top_score": 0.589,
+    "question": "vidange P104",
+    "answer": "Les sources fournies ne contiennent aucune information spécifique à la vidange de la pompe centrifuge P-104. Pour obtenir des informations sur la vidange, il faudrait consulter les sections dédiées à ",
+    "cited": []
+  },
+  {
+    "id": "v005",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19798,
+    "style": "fautes",
+    "top_score": 0.578,
+    "question": "c quoi la puissanse de P-104",
+    "answer": "La puissance nominale de la pompe centrifuge P-104 est de 9 kW.",
+    "cited": [
+      "manuel_pompe_p104 p.1"
+    ]
+  },
+  {
+    "id": "v006",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 12350,
+    "style": "fautes",
+    "top_score": 0.586,
+    "question": "a combien salume le voyan rouge P-104",
+    "answer": "Le voyant rouge sur la pompe P-104 signifie une défaut d'étanchéité, avec une fuite maximale de 32 mL/min nécessitant l'arrêt de la pompe, la consignation de l'équipement et la remplacement de la garn",
+    "cited": [
+      "manuel_pompe_p104 p.2"
+    ]
+  },
+  {
+    "id": "v007",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 7683,
+    "style": "indirecte",
+    "top_score": 0.662,
+    "question": "Avant de partir en week-end, je veux savoir quand vidanger P-104.",
+    "answer": "La vidange complète de la pompe centrifuge P-104 doit être réalisée toutes les 1000 heures de fonctionnement.",
+    "cited": [
+      "manuel_pompe_p104 p.3"
+    ]
+  },
+  {
+    "id": "v008",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 638,
+    "style": "indirecte",
+    "top_score": 0.496,
+    "question": "Un témoin rouge s'est déclenché sur P-104 cette nuit : quelle limite a été dépassée ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "v009",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 32420,
+    "style": "indirecte",
+    "top_score": 0.531,
+    "question": "Je dois choisir un câble pour P-104, combien de kilowatts consomme-t-elle ?",
+    "answer": "La puissance nominale de la pompe centrifuge P-104 est de 9 kW, comme mentionnée dans le Manuel d'exploitation - pompe centrifuge P-104 (S1). Cependant, il n'y a pas de données spécifiques sur le câbl",
+    "cited": []
+  },
+  {
+    "id": "v010",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 35947,
+    "style": "symptome",
+    "top_score": 0.505,
+    "question": "La garniture de P-112 suinte, quelle fuite reste admissible ?",
+    "answer": "La garniture de la pompe P-112 doit être remplacée toutes les 2750 heures de fonctionnement, selon le Manuel d'exploitation - pompe centrifuge P-112 (S11, page 1). La fuite maximale admissible est de ",
+    "cited": [
+      "manuel_pompe_p112 p.1",
+      "manuel_pompe_p112 p.2",
+      "manuel_pompe_p112 p.3"
+    ]
+  },
+  {
+    "id": "v011",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 12051,
+    "style": "symptome",
+    "top_score": 0.541,
+    "question": "Moteur brûlant au toucher sur P-112, quelle température ne pas dépasser ?",
+    "answer": "Le seuil de température moteur élevé est de 73 °C.",
+    "cited": [
+      "manuel_pompe_p112 p.2"
+    ]
+  },
+  {
+    "id": "v012",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 14131,
+    "style": "sans_tiret",
+    "top_score": 0.597,
+    "question": "P112 filtre heures",
+    "answer": "Le filtre de la pompe centrifuge P-112 doit être remplacé toutes les 2750 heures de fonctionnement.",
+    "cited": [
+      "manuel_pompe_p112 p.3"
+    ]
+  },
+  {
+    "id": "v013",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 17425,
+    "style": "sans_tiret",
+    "top_score": 0.601,
+    "question": "vidange P112",
+    "answer": "La vidange complète de la pompe centrifuge P-112 doit être réalisée toutes les 5500 heures de fonctionnement, comme indiqué dans le manuel d'exploitation P-112 (S1).",
+    "cited": [
+      "manuel_pompe_p112 p.3"
+    ]
+  },
+  {
+    "id": "v014",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 20217,
+    "style": "fautes",
+    "top_score": 0.599,
+    "question": "c quoi la puissanse de P-112",
+    "answer": "La puissance nominale de la pompe centrifuge P-112 est de 49 kW, comme mentionné dans la source S1.",
+    "cited": [
+      "manuel_pompe_p112 p.1"
+    ]
+  },
+  {
+    "id": "v015",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 7131,
+    "style": "fautes",
+    "top_score": 0.593,
+    "question": "a combien salume le voyan rouge P-112",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v016",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 17431,
+    "style": "indirecte",
+    "top_score": 0.671,
+    "question": "Avant de partir en week-end, je veux savoir quand vidanger P-112.",
+    "answer": "Les sources ne fournissent pas de date précise pour la vidange de la pompe centrifuge P-112. Vérifiez la page 3 du manuel d'exploitation S1 pour obtenir les informations spécifiques.",
+    "cited": []
+  },
+  {
+    "id": "v017",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19253,
+    "style": "indirecte",
+    "top_score": 0.501,
+    "question": "Un témoin rouge s'est déclenché sur P-112 cette nuit : quelle limite a été dépassée ?",
+    "answer": "Le témoin rouge s'est déclenché lorsque la température du moteur a dépassé le seuil de 73 °C. Selon le manuel d'exploitation, un témoin rouge indique une défaut d'étanchéité, ce qui correspond à une f",
+    "cited": [
+      "manuel_pompe_p112 p.2"
+    ]
+  },
+  {
+    "id": "v018",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 20223,
+    "style": "indirecte",
+    "top_score": 0.551,
+    "question": "Je dois choisir un câble pour P-112, combien de kilowatts consomme-t-elle ?",
+    "answer": "La pompe centrifuge P-112 consomme 49 kW de puissance nominale, comme mentionné dans le manuel d'exploitation S1.",
+    "cited": [
+      "manuel_pompe_p112 p.1"
+    ]
+  },
+  {
+    "id": "v019",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 41477,
+    "style": "symptome",
+    "top_score": 0.504,
+    "question": "La garniture de P-115 suinte, quelle fuite reste admissible ?",
+    "answer": "Les sources fournies ne mentionnent pas de fuite admissible pour une garniture de P-115. La source S1 indique que la fuite maximale autorisée est de 28 mL/min pour une défaut d'étanchéité, mais elle n",
+    "cited": []
+  },
+  {
+    "id": "v020",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 15309,
+    "style": "symptome",
+    "top_score": 0.541,
+    "question": "Moteur brûlant au toucher sur P-115, quelle température ne pas dépasser ?",
+    "answer": "Le seuil de température moteur élevé est de 79 °C selon le Manuel d'exploitation - pompe centrifuge P-115 (S1). Si le moteur est touché et brûlé, il faut réduire le débit et vérifier le circuit de ref",
+    "cited": [
+      "manuel_pompe_p115 p.2"
+    ]
+  },
+  {
+    "id": "v021",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 13993,
+    "style": "sans_tiret",
+    "top_score": 0.592,
+    "question": "P115 filtre heures",
+    "answer": "Le filtre de la pompe centrifuge P-115 doit être remplacé toutes les 1250 heures de fonctionnement, selon le manuel d'exploitation P-115.",
+    "cited": [
+      "manuel_pompe_p115 p.3"
+    ]
+  },
+  {
+    "id": "v022",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 17270,
+    "style": "sans_tiret",
+    "top_score": 0.597,
+    "question": "vidange P115",
+    "answer": "La vidange complète de la pompe centrifuge P-115 doit être réalisée toutes les 2500 heures de fonctionnement, comme indiqué dans le Manuel d'exploitation - pompe centrifuge P-115 (S1).",
+    "cited": [
+      "manuel_pompe_p115 p.3"
+    ]
+  },
+  {
+    "id": "v023",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 18996,
+    "style": "fautes",
+    "top_score": 0.586,
+    "question": "c quoi la puissanse de P-115",
+    "answer": "La puissance nominale de la pompe centrifuge P-115 est de 78 kW.",
+    "cited": [
+      "manuel_pompe_p115 p.1"
+    ]
+  },
+  {
+    "id": "v024",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 10443,
+    "style": "fautes",
+    "top_score": 0.59,
+    "question": "a combien salume le voyan rouge P-115",
+    "answer": "Le voyant rouge sur la pompe P-115 signifie une défaut d'étanchéité, avec une fuite maximale de 28 mL/min nécessitant l'arrêt de la pompe, la consignation de l'équipement et la remplacement de la garn",
+    "cited": [
+      "manuel_pompe_p115 p.2"
+    ]
+  },
+  {
+    "id": "v025",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 10815,
+    "style": "indirecte",
+    "top_score": 0.67,
+    "question": "Avant de partir en week-end, je veux savoir quand vidanger P-115.",
+    "answer": "La vidange complète de la pompe centrifuge P-115 doit être réalisée toutes les 2500 heures de fonctionnement.",
+    "cited": [
+      "manuel_pompe_p115 p.3"
+    ]
+  },
+  {
+    "id": "v026",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 20080,
+    "style": "indirecte",
+    "top_score": 0.504,
+    "question": "Un témoin rouge s'est déclenché sur P-115 cette nuit : quelle limite a été dépassée ?",
+    "answer": "Le témoin rouge s'est déclenché lorsque la température du moteur a dépassé le seuil de 79 °C. Selon le manuel, un témoin rouge indique une défaut d'étanchéité, avec une fuite maximale de 28 mL/min. Do",
+    "cited": [
+      "manuel_pompe_p115 p.2"
+    ]
+  },
+  {
+    "id": "v027",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19679,
+    "style": "indirecte",
+    "top_score": 0.538,
+    "question": "Je dois choisir un câble pour P-115, combien de kilowatts consomme-t-elle ?",
+    "answer": "La pompe centrifuge P-115 consomme 78 kW de puissance nominale, comme mentionné dans le manuel d'exploitation S1.",
+    "cited": [
+      "manuel_pompe_p115 p.1"
+    ]
+  },
+  {
+    "id": "v028",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 15864,
+    "style": "symptome",
+    "top_score": 0.585,
+    "question": "La pression d'huile baisse sur C-204, quel est le minimum ?",
+    "answer": "La pression d'huile basse sur le compresseur C-204 est signalée par le voyant orange et le seuil de pression est de 2.3 bar.",
+    "cited": [
+      "manuel_compresseur_c204 p.2"
+    ]
+  },
+  {
+    "id": "v029",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 10514,
+    "style": "symptome",
+    "top_score": 0.556,
+    "question": "C-204 est en surchauffe, quelle température déclenche l'alarme ?",
+    "answer": "La température déclenche l'alarme lorsqu'elle atteint le seuil de 107 °C.",
+    "cited": [
+      "manuel_compresseur_c204 p.2"
+    ]
+  },
+  {
+    "id": "v030",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 14479,
+    "style": "sans_tiret",
+    "top_score": 0.621,
+    "question": "C204 filtre heures",
+    "answer": "Le filtre doit être remplacé toutes les 2250 heures de fonctionnement du compresseur C-204, selon le Manuel d'exploitation - compresseur a vis C-204 (S1).",
+    "cited": [
+      "manuel_compresseur_c204 p.3"
+    ]
+  },
+  {
+    "id": "v031",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 16652,
+    "style": "sans_tiret",
+    "top_score": 0.6,
+    "question": "vidange C204",
+    "answer": "Les sources fournies ne contiennent aucune information sur la vidange du compresseur C-204. Pour obtenir des informations sur cette opération, il faudrait consulter d'autres sections du manuel ou des ",
+    "cited": []
+  },
+  {
+    "id": "v032",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19382,
+    "style": "fautes",
+    "top_score": 0.599,
+    "question": "c quoi la puissanse de C-204",
+    "answer": "La puissance nominale du compresseur C-204 est de 25 kW.",
+    "cited": [
+      "manuel_compresseur_c204 p.1"
+    ]
+  },
+  {
+    "id": "v033",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 12150,
+    "style": "fautes",
+    "top_score": 0.583,
+    "question": "a combien salume le voyan rouge C-204",
+    "answer": "Le voyant rouge sur le compresseur C-204 indique une surchauffe de l'étage de compression avec un seuil de 107 °C.",
+    "cited": [
+      "manuel_compresseur_c204 p.2"
+    ]
+  },
+  {
+    "id": "v034",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 7232,
+    "style": "indirecte",
+    "top_score": 0.651,
+    "question": "Avant de partir en week-end, je veux savoir quand vidanger C-204.",
+    "answer": "La vidange complète doit être réalisée toutes les 4500 heures de fonctionnement du compresseur C-204.",
+    "cited": [
+      "manuel_compresseur_c204 p.3"
+    ]
+  },
+  {
+    "id": "v035",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 409,
+    "style": "indirecte",
+    "top_score": 0.482,
+    "question": "Un témoin rouge s'est déclenché sur C-204 cette nuit : quelle limite a été dépassée ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "v036",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 20410,
+    "style": "indirecte",
+    "top_score": 0.545,
+    "question": "Je dois choisir un câble pour C-204, combien de kilowatts consomme-t-elle ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v037",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19058,
+    "style": "symptome",
+    "top_score": 0.603,
+    "question": "La pression d'huile baisse sur C-212, quel est le minimum ?",
+    "answer": "La pression d'huile basse sur le compresseur C-212 est signalée par le voyant orange et le seuil de pression est de 2.2 bar.",
+    "cited": [
+      "manuel_compresseur_c212 p.2"
+    ]
+  },
+  {
+    "id": "v038",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 17775,
+    "style": "symptome",
+    "top_score": 0.558,
+    "question": "C-212 est en surchauffe, quelle température déclenche l'alarme ?",
+    "answer": "La température déclenche l'alarme lorsqu'elle atteint le seuil de 114 °C.",
+    "cited": [
+      "manuel_compresseur_c212 p.2"
+    ]
+  },
+  {
+    "id": "v039",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 11490,
+    "style": "sans_tiret",
+    "top_score": 0.635,
+    "question": "C212 filtre heures",
+    "answer": "Le filtre doit être remplacé toutes les 1500 heures de fonctionnement selon le Manuel d'exploitation - compresseur a vis C-212.",
+    "cited": [
+      "manuel_compresseur_c212 p.3"
+    ]
+  },
+  {
+    "id": "v040",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 17780,
+    "style": "sans_tiret",
+    "top_score": 0.583,
+    "question": "vidange C212",
+    "answer": "La vidange complète du compresseur C-212 doit être réalisée toutes les 3000 heures de fonctionnement, comme indiqué dans le Manuel d'exploitation - compresseur a vis C-212 (S1).",
+    "cited": [
+      "manuel_compresseur_c212 p.3"
+    ]
+  },
+  {
+    "id": "v041",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 18090,
+    "style": "fautes",
+    "top_score": 0.592,
+    "question": "c quoi la puissanse de C-212",
+    "answer": "La puissance nominale du compresseur C-212 est de 23 kW.",
+    "cited": [
+      "manuel_compresseur_c212 p.1"
+    ]
+  },
+  {
+    "id": "v042",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 9954,
+    "style": "fautes",
+    "top_score": 0.587,
+    "question": "a combien salume le voyan rouge C-212",
+    "answer": "Le voyant rouge sur le compresseur C-212 indique une surchauffe de l'étage de compression avec un seuil de 114 °C.",
+    "cited": [
+      "manuel_compresseur_c212 p.2"
+    ]
+  },
+  {
+    "id": "v043",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 7562,
+    "style": "indirecte",
+    "top_score": 0.659,
+    "question": "Avant de partir en week-end, je veux savoir quand vidanger C-212.",
+    "answer": "La vidange complète du compresseur C-212 doit être réalisée toutes les 3000 heures de fonctionnement.",
+    "cited": [
+      "manuel_compresseur_c212 p.3"
+    ]
+  },
+  {
+    "id": "v044",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 502,
+    "style": "indirecte",
+    "top_score": 0.498,
+    "question": "Un témoin rouge s'est déclenché sur C-212 cette nuit : quelle limite a été dépassée ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "v045",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 23064,
+    "style": "indirecte",
+    "top_score": 0.552,
+    "question": "Je dois choisir un câble pour C-212, combien de kilowatts consomme-t-elle ?",
+    "answer": "Le compresseur C-212 consomme une puissance nominale de 23 kW, comme mentionné dans la source S2.",
+    "cited": [
+      "manuel_compresseur_c212 p.1"
+    ]
+  },
+  {
+    "id": "v046",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19032,
+    "style": "symptome",
+    "top_score": 0.618,
+    "question": "La pression d'huile baisse sur C-215, quel est le minimum ?",
+    "answer": "La pression d'huile basse sur le compresseur C-215 est signalée par le voyant orange et correspond à un seuil de 2.1 bar.",
+    "cited": [
+      "manuel_compresseur_c215 p.2"
+    ]
+  },
+  {
+    "id": "v047",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 18829,
+    "style": "symptome",
+    "top_score": 0.579,
+    "question": "C-215 est en surchauffe, quelle température déclenche l'alarme ?",
+    "answer": "La température déclenche l'alarme lorsqu'elle atteint le seuil de 112 °C. Selon la table du Manuel d'exploitation - compresseur a vis C-215 (S1), une surchauffe de l'étage de compression entraîne l'ar",
+    "cited": [
+      "manuel_compresseur_c215 p.2"
+    ]
+  },
+  {
+    "id": "v048",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 15663,
+    "style": "sans_tiret",
+    "top_score": 0.645,
+    "question": "C215 filtre heures",
+    "answer": "Le filtre doit être remplacé toutes les 1250 heures de fonctionnement selon le Manuel d'exploitation - compresseur a vis C-215 (S1).",
+    "cited": [
+      "manuel_compresseur_c215 p.3"
+    ]
+  },
+  {
+    "id": "v049",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 17437,
+    "style": "sans_tiret",
+    "top_score": 0.626,
+    "question": "vidange C215",
+    "answer": "La vidange complète du compresseur C-215 doit être réalisée toutes les 2500 heures de fonctionnement, comme indiqué dans le Manuel d'exploitation - compresseur a vis C-215 (S1).",
+    "cited": [
+      "manuel_compresseur_c215 p.3"
+    ]
+  },
+  {
+    "id": "v050",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 19186,
+    "style": "fautes",
+    "top_score": 0.619,
+    "question": "c quoi la puissanse de C-215",
+    "answer": "La puissance nominale du compresseur C-215 est de 51 kW.",
+    "cited": [
+      "manuel_compresseur_c215 p.1"
+    ]
+  },
+  {
+    "id": "v051",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 21749,
+    "style": "fautes",
+    "top_score": 0.599,
+    "question": "a combien salume le voyan rouge C-215",
+    "answer": "Les informations sur la salutation du voyant rouge ne sont pas fournies dans les sources fournies. Pour obtenir cette information, il faudrait consulter les spécifications techniques ou les instructio",
+    "cited": []
+  },
+  {
+    "id": "v052",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 17110,
+    "style": "indirecte",
+    "top_score": 0.67,
+    "question": "Avant de partir en week-end, je veux savoir quand vidanger C-215.",
+    "answer": "Les instructions dans le manuel spécifient que la vidange complète doit être réalisée toutes les 2500 heures de fonctionnement. Pour connaître la prochaine date de vidange, vous devrez consulter le co",
+    "cited": []
+  },
+  {
+    "id": "v053",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 17303,
+    "style": "indirecte",
+    "top_score": 0.509,
+    "question": "Un témoin rouge s'est déclenché sur C-215 cette nuit : quelle limite a été dépassée ?",
+    "answer": "Le témoin rouge s'est déclenché lorsque la température de surchauffe de l'étage de compression a dépassé le seuil de 112 °C. Selon le manuel du compresseur C-215 (S1), lorsqu'il est rouge, cela indiqu",
+    "cited": [
+      "manuel_compresseur_c215 p.2"
+    ]
+  },
+  {
+    "id": "v054",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 20206,
+    "style": "indirecte",
+    "top_score": 0.569,
+    "question": "Je dois choisir un câble pour C-215, combien de kilowatts consomme-t-elle ?",
+    "answer": "Le compresseur C-215 consomme 51 kW de puissance nominale, comme mentionné dans le manuel d'exploitation S1.",
+    "cited": [
+      "manuel_compresseur_c215 p.1"
+    ]
+  },
+  {
+    "id": "v055",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 340,
+    "style": "information_absente",
+    "top_score": 0.466,
+    "question": "Qui est le fabricant de C-204 ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "v056",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 20398,
+    "style": "information_absente",
+    "top_score": 0.505,
+    "question": "Quelle est la vitesse de rotation de C-204 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v057",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 20563,
+    "style": "information_absente",
+    "top_score": 0.525,
+    "question": "Quelles sont les dimensions de C-204 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v058",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 18503,
+    "style": "information_absente",
+    "top_score": 0.518,
+    "question": "Combien de litres d'huile contient C-204 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v059",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 262,
+    "style": "information_absente",
+    "top_score": 0.497,
+    "question": "Qui est le fabricant de C-215 ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "v060",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 12975,
+    "style": "information_absente",
+    "top_score": 0.532,
+    "question": "Quelle est la vitesse de rotation de C-215 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v061",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 20558,
+    "style": "information_absente",
+    "top_score": 0.548,
+    "question": "Quelles sont les dimensions de C-215 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v062",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 18180,
+    "style": "information_absente",
+    "top_score": 0.531,
+    "question": "Combien de litres d'huile contient C-215 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v063",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 300,
+    "style": "information_absente",
+    "top_score": 0.468,
+    "question": "Qui est le fabricant de P-112 ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "v064",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 22216,
+    "style": "information_absente",
+    "top_score": 0.518,
+    "question": "Quelle est la vitesse de rotation de P-112 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v065",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 16764,
+    "style": "information_absente",
+    "top_score": 0.511,
+    "question": "Quelles sont les dimensions de P-112 ?",
+    "answer": "",
+    "cited": []
+  },
+  {
+    "id": "v066",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 25156,
+    "style": "information_absente",
+    "top_score": 0.515,
+    "question": "Combien de litres d'huile contient P-112 ?",
+    "answer": "Il n'y a aucune information dans les sources fournies concernant la quantité d'huile contenue dans la pompe P-112. Les sources traitent principalement de sa maintenance, de son fonctionnement et des v",
+    "cited": []
+  },
+  {
+    "id": "v067",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 22226,
+    "style": "voyant_non_documente",
+    "top_score": 0.594,
+    "question": "Que signifie le voyant blanc sur C-204 ?",
+    "answer": "Il n'y a pas de source qui indique la signification du voyant blanc sur le compresseur C-204.",
+    "cited": []
+  },
+  {
+    "id": "v068",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 27853,
+    "style": "voyant_non_documente",
+    "top_score": 0.592,
+    "question": "Que signifie le voyant blanc sur C-212 ?",
+    "answer": "Il n'y a pas de source qui explique le signification du voyant blanc sur le compresseur C-212. Les sources fournies ne mentionnent que les voyants vert, orange, rouge et bleu.",
+    "cited": []
+  },
+  {
+    "id": "v069",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 17406,
+    "style": "voyant_non_documente",
+    "top_score": 0.609,
+    "question": "Que signifie le voyant blanc sur C-215 ?",
+    "answer": "Il n'y a pas de données dans les sources fournies concernant le voyant blanc sur le compresseur C-215. Les sources mentionnent uniquement les voyants vert, orange et rouge.",
+    "cited": []
+  },
+  {
+    "id": "v070",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 21560,
+    "style": "voyant_non_documente",
+    "top_score": 0.582,
+    "question": "Que signifie le voyant blanc sur P-104 ?",
+    "answer": "Il n'y a pas de données dans les sources fournies concernant le voyant blanc sur la pompe centrifuge P-104. Les sources mentionnent uniquement les voyants vert, orange, rouge et bleu.",
+    "cited": []
+  },
+  {
+    "id": "v071",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 383,
+    "style": "modele_inexistant",
+    "top_score": 0.629,
+    "question": "Quel est le seuil du voyant rouge sur la pompe P-132 ?",
+    "answer": "Aucun document accessible ne mentionne P-132. Vérifiez la référence sur la plaque de l'équipement.",
+    "cited": []
+  },
+  {
+    "id": "v072",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 324,
+    "style": "modele_inexistant",
+    "top_score": 0.515,
+    "question": "puissance P145",
+    "answer": "Aucun document accessible ne mentionne P-145. Vérifiez la référence sur la plaque de l'équipement.",
+    "cited": []
+  },
+  {
+    "id": "v073",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 368,
+    "style": "modele_inexistant",
+    "top_score": 0.587,
+    "question": "Quand vidanger la P-119 ?",
+    "answer": "Aucun document accessible ne mentionne P-119. Vérifiez la référence sur la plaque de l'équipement.",
+    "cited": []
+  },
+  {
+    "id": "v074",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 461,
+    "style": "modele_inexistant",
+    "top_score": 0.612,
+    "question": "Que signifie le voyant orange sur C-219 ?",
+    "answer": "Aucun document accessible ne mentionne C-219. Vérifiez la référence sur la plaque de l'équipement.",
+    "cited": []
+  },
+  {
+    "id": "v075",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 353,
+    "style": "modele_inexistant",
+    "top_score": 0.494,
+    "question": "filtre C240",
+    "answer": "Aucun document accessible ne mentionne C-240. Vérifiez la référence sur la plaque de l'équipement.",
+    "cited": []
+  },
+  {
+    "id": "v076",
+    "type": "abstain",
+    "ok": true,
+    "status": "abstained",
+    "latency_ms": 460,
+    "style": "modele_inexistant",
+    "top_score": 0.579,
+    "question": "Quel est le seuil du voyant orange de C-260 ?",
+    "answer": "Aucun document accessible ne mentionne C-260. Vérifiez la référence sur la plaque de l'équipement.",
+    "cited": []
+  }
+]

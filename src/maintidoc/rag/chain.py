@@ -10,14 +10,27 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import ValidationError
 
+from .. import equipment
 from ..config import settings
 from ..schemas import AnswerOut, Citation, LLMOut
 from ..versions import index_version
 from . import retriever, safety
-from .citations import has_access, normalize_sid, unsupported_numbers
+from .citations import has_access, normalize_sid, unsupported_numbers, without_page_mentions
 
 NO_SOURCE_MSG = "Aucune source accessible ne permet de répondre avec une pertinence suffisante."
+UNKNOWN_EQUIPMENT_MSG = "Aucun document accessible ne mentionne {ids}. Vérifiez la référence sur la plaque de l'équipement."
 MAX_LLM_ATTEMPTS = 2   # un seul essai de réparation du format (budget : 6 appels modèle par demande)
+
+
+def _named_schema() -> dict:
+    """Équipement déjà identifié par le code : le modèle répond ou s'abstient, il ne peut plus demander « lequel ? »."""
+    from .llm import strict_schema
+    schema = strict_schema()
+    schema["properties"]["status"] = {"type": "string", "enum": ["answered", "insufficient_evidence"]}
+    return schema
+
+
+NAMED_SCHEMA = _named_schema()
 
 
 def load_prompt(name: str = "answer_v1") -> dict:
@@ -52,15 +65,17 @@ class RagChain:
     def __init__(self, llm=None, prompt_name: str | None = None, min_score: float | None = None,
                  reranker=None, evidence=None):
         """reranker / evidence : étapes facultatives (rag/reranker.py, rag/evidence.py), absentes si None."""
+        named_llm = llm
         if llm is None:
             from .llm import make_llm
-            llm = make_llm()
+            llm, named_llm = make_llm(), make_llm(NAMED_SCHEMA)
         self.reranker, self.evidence = reranker, evidence
         cfg = load_prompt(prompt_name or settings.answer_prompt)
         self.prompt_version = cfg["version"]
         self.min_score = settings.min_score if min_score is None else min_score
-        self.chain = (ChatPromptTemplate.from_messages([("system", cfg["system"]), ("human", cfg["user"])])
-                      | llm | StrOutputParser())
+        prompt = ChatPromptTemplate.from_messages([("system", cfg["system"]), ("human", cfg["user"])])
+        self.chain = prompt | llm | StrOutputParser()
+        self.named_chain = prompt | named_llm | StrOutputParser()
 
     @property
     def max_llm_calls(self) -> int:
@@ -74,20 +89,34 @@ class RagChain:
             return self._abstain(safety.MESSAGE, {"prompt_version": self.prompt_version, "top_score": None,
                                                   "refused": "safety", "retrieved": []}, t0)
         pool = max(settings.rerank_candidates, settings.top_k) if self.reranker else settings.top_k
-        text_passages = retriever.retrieve(question, user_groups, family, k=pool)
+        named = equipment.extract_equipment_ids(question) if settings.min_score_equipment > 0 else []
+        min_score, unknown = self.min_score, False
+        if named:
+            found = retriever.retrieve(equipment.normalize_ids(question), user_groups, family,
+                                       k=max(pool, settings.equipment_candidates))
+            text_passages = equipment.about(found, named)[:pool]
+            unknown = bool(found) and not text_passages
+            text_passages = text_passages or found[:pool]
+            min_score = min(self.min_score, settings.min_score_equipment)
+        else:
+            text_passages = retriever.retrieve(question, user_groups, family, k=pool)
         meta = {
             "prompt_version": self.prompt_version, "llm_model": settings.llm_model,
-            "embed_model": settings.embed_model, "min_score": self.min_score,
+            "embed_model": settings.embed_model, "min_score": min_score,
             "reranker": self.reranker.version if self.reranker else None, "index_version": index_version(),
             "evidence_prompt": self.evidence.version if self.evidence else None,
             "top_score": round(text_passages[0].score, 3) if text_passages else None,
             "retrieved": self._retrieved(text_passages),
         }
         # Le garde-fou d'abstention reste fondé sur le score TEXTE (les scores CLIP ne sont pas comparables).
-        if not text_passages or text_passages[0].score < self.min_score:
-            return self._abstain(NO_SOURCE_MSG, meta, t0)
+        if unknown:
+            return self._abstain(UNKNOWN_EQUIPMENT_MSG.format(ids=", ".join(named)), meta | {"llm_skipped": True}, t0)
+        if not text_passages or text_passages[0].score < min_score:
+            return self._abstain(NO_SOURCE_MSG, meta | {"llm_skipped": True}, t0)
 
         visual = retriever.corroborated(text_passages, retriever.retrieve_visual(question, user_groups, family))
+        if named:
+            visual = equipment.about(visual, named)
         passages = retriever.fuse(text_passages, visual, k=pool)
         if self.reranker:       # le reclassement vient APRÈS la fusion et décide des passages transmis au modèle
             passages = self.reranker.rerank(question, passages, settings.top_k)
@@ -96,7 +125,7 @@ class RagChain:
         ids = ", ".join(p.sid for p in passages)
         reminder, out = "", None
         for attempt in range(MAX_LLM_ATTEMPTS):
-            raw = self.chain.invoke({"context": format_context(passages), "question": question + reminder})
+            raw = (self.named_chain if len(named) == 1 else self.chain).invoke({"context": format_context(passages), "question": question + reminder})
             if os.getenv("LLM_DEBUG") == "1":   # diagnostic local : peut contenir du contenu de documents
                 meta["llm_raw"] = raw[:1500]
             try:
@@ -153,14 +182,29 @@ class RagChain:
         if not valid:
             return self._abstain("Réponse écartée : aucune référence valide parmi les sources récupérées.",
                                  meta, t0)
-        allowed = question + "\n" + "\n".join(
-            f"{p.payload.get('doc_title') or ''} {p.payload['document_id']} {retriever.passage_text(p)}" for p in valid)
-        bad = unsupported_numbers(out.answer, allowed)
+        bad = self._unsupported(out.answer, question, valid)
+        named = equipment.extract_equipment_ids(question) if settings.min_score_equipment > 0 else []
+        if bad and len(named) == 1:
+            # Valeur lue dans un passage transmis mais non cité : ce passage, sur le même équipement, devient une source.
+            for p in equipment.about(passages, named):
+                if bad and p not in valid and has_access(p.payload, user_groups):
+                    left = self._unsupported(out.answer, question, valid + [p])
+                    if len(left) < len(bad):
+                        valid, bad = valid + [p], left
+                        meta.setdefault("added_sources", []).append(p.sid)
         if bad:
             return self._abstain(
                 "La réponse générée n'a pas pu être vérifiée par les sources citées ; elle n'est pas affichée.",
                 meta, t0, uncertainties=[f"Valeurs absentes des sources citées : {', '.join(bad)}"])
         uncertainties = list(out.uncertainties)
+        if named:
+            cited, others = {p.payload["document_id"] for p in valid}, {}
+            for p in equipment.about(passages, named):
+                if p.payload["document_id"] not in cited and has_access(p.payload, user_groups):
+                    others.setdefault(p.payload["document_id"], p.payload["page"])
+            if others:
+                uncertainties.append("Un autre document traite aussi de cet équipement, à comparer : "
+                                     + ", ".join(f"{d} (page {n})" for d, n in others.items()) + ".")
         if self.evidence:
             verdict = self.evidence.check(question, out.answer, format_context(valid))
             meta["evidence_supported"] = verdict.supported if verdict else None
@@ -171,6 +215,12 @@ class RagChain:
                                      meta, t0, uncertainties=["Consultez directement les documents récupérés."])
         return self._finish(AnswerOut(status="answered", answer=out.answer, citations=self._cites(valid),
                                       uncertainties=uncertainties), meta, t0)
+
+    @staticmethod
+    def _unsupported(answer: str, question: str, cited) -> list[str]:
+        allowed = question + "\n" + "\n".join(
+            f"{p.payload.get('doc_title') or ''} {p.payload['document_id']} {retriever.passage_text(p)}" for p in cited)
+        return unsupported_numbers(without_page_mentions(answer, {p.payload["page"] for p in cited}), allowed)
 
     @staticmethod
     def _cites(passages) -> list[Citation]:

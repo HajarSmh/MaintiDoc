@@ -27,7 +27,7 @@ def judge(q: dict, r) -> dict:
               and (q["expected_document_id"], q["expected_page"]) in cited
               and _norm(q["expected_value"]) in _norm(r.answer))
     return dict(id=q["id"], type=q["type"], ok=ok, status=r.status, latency_ms=r.meta.get("latency_ms"),
-                question=q["question"], answer=r.answer[:200], cited=sorted(f"{d} p.{p}" for d, p in cited))
+                style=q.get("style"), top_score=r.meta.get("top_score"), question=q["question"], answer=r.answer[:200], cited=sorted(f"{d} p.{p}" for d, p in cited))
 
 
 def main():
@@ -40,6 +40,7 @@ def main():
 
     from maintidoc.index import qdrant_store
     from maintidoc.rag.chain import RagChain
+    from maintidoc.rag.reranker import get_reranker
 
     questions = [json.loads(l) for l in a.questions.read_text(encoding="utf-8").splitlines() if l.strip()]
     picked, count = [], defaultdict(int)
@@ -51,7 +52,7 @@ def main():
         count[q["type"]] += 1
         picked.append(q)
 
-    chain = RagChain()
+    chain = RagChain(reranker=get_reranker())         # RERANKER_MODEL vide : sans reranker
     results = []
     for i, q in enumerate(picked, 1):
         r = judge(q, chain.answer(q["question"], q["user_groups"]))

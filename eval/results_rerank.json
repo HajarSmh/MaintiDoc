@@ -1,0 +1,3040 @@
+{
+  "candidates": 20,
+  "embed_model": "BAAI/bge-m3",
+  "models": {
+    "sans": null,
+    "origine": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "adapté v1": "reranker-maintidoc-v1",
+    "adapté v2": "reranker-maintidoc-v2"
+  },
+  "results": {
+    "sans": {
+      "formulations nouvelles": {
+        "n": 120,
+        "recall_at_1": 0.875,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9539,
+        "mrr_at_10": 0.9375
+      },
+      "formulations nouvelles / signification": {
+        "n": 24,
+        "recall_at_1": 0.7917,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9231,
+        "mrr_at_10": 0.8958
+      },
+      "formulations nouvelles / seuil": {
+        "n": 24,
+        "recall_at_1": 0.8333,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9385,
+        "mrr_at_10": 0.9167
+      },
+      "formulations nouvelles / action": {
+        "n": 24,
+        "recall_at_1": 0.9583,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9846,
+        "mrr_at_10": 0.9792
+      },
+      "formulations nouvelles / filtre": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / vidange": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / puissance": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / panneau": {
+        "n": 12,
+        "recall_at_1": 0.5833,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8462,
+        "mrr_at_10": 0.7917
+      },
+      "jeu de référence": {
+        "n": 24,
+        "recall_at_1": 0.875,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9437,
+        "mrr_at_10": 0.925
+      },
+      "jeu de référence / seuil": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / filtre": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / puissance": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / signification": {
+        "n": 6,
+        "recall_at_1": 0.5,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.7748,
+        "mrr_at_10": 0.7
+      },
+      "questions difficiles": {
+        "n": 60,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / symptome": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / inverse": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / sans_tiret": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / fautes": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / indirecte": {
+        "n": 18,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    "origine": {
+      "formulations nouvelles": {
+        "n": 120,
+        "recall_at_1": 0.975,
+        "recall_at_5": 0.9833,
+        "ndcg_at_5": 0.9782,
+        "mrr_at_10": 0.9794
+      },
+      "formulations nouvelles / signification": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / seuil": {
+        "n": 24,
+        "recall_at_1": 0.9167,
+        "recall_at_5": 0.9167,
+        "ndcg_at_5": 0.9167,
+        "mrr_at_10": 0.9306
+      },
+      "formulations nouvelles / action": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / filtre": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / vidange": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / puissance": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / panneau": {
+        "n": 12,
+        "recall_at_1": 0.9167,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9489,
+        "mrr_at_10": 0.9333
+      },
+      "jeu de référence": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / seuil": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / filtre": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / puissance": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / signification": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles": {
+        "n": 60,
+        "recall_at_1": 0.9833,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9917,
+        "mrr_at_10": 0.9889
+      },
+      "questions difficiles / symptome": {
+        "n": 12,
+        "recall_at_1": 0.9167,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9583,
+        "mrr_at_10": 0.9444
+      },
+      "questions difficiles / inverse": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / sans_tiret": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / fautes": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / indirecte": {
+        "n": 18,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    "adapté v1": {
+      "formulations nouvelles": {
+        "n": 120,
+        "recall_at_1": 0.9417,
+        "recall_at_5": 0.9833,
+        "ndcg_at_5": 0.9659,
+        "mrr_at_10": 0.9628
+      },
+      "formulations nouvelles / signification": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / seuil": {
+        "n": 24,
+        "recall_at_1": 0.9167,
+        "recall_at_5": 0.9167,
+        "ndcg_at_5": 0.9167,
+        "mrr_at_10": 0.9306
+      },
+      "formulations nouvelles / action": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / filtre": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / vidange": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / puissance": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / panneau": {
+        "n": 12,
+        "recall_at_1": 0.5833,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8259,
+        "mrr_at_10": 0.7667
+      },
+      "jeu de référence": {
+        "n": 24,
+        "recall_at_1": 0.8333,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9221,
+        "mrr_at_10": 0.8958
+      },
+      "jeu de référence / seuil": {
+        "n": 6,
+        "recall_at_1": 0.6667,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8552,
+        "mrr_at_10": 0.8056
+      },
+      "jeu de référence / filtre": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / puissance": {
+        "n": 6,
+        "recall_at_1": 0.8333,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9167,
+        "mrr_at_10": 0.8889
+      },
+      "jeu de référence / signification": {
+        "n": 6,
+        "recall_at_1": 0.8333,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9167,
+        "mrr_at_10": 0.8889
+      },
+      "questions difficiles": {
+        "n": 60,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / symptome": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / inverse": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / sans_tiret": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / fautes": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / indirecte": {
+        "n": 18,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    "adapté v2": {
+      "formulations nouvelles": {
+        "n": 120,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / signification": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / seuil": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / action": {
+        "n": 24,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / filtre": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / vidange": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / puissance": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "formulations nouvelles / panneau": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence": {
+        "n": 24,
+        "recall_at_1": 0.7917,
+        "recall_at_5": 0.9583,
+        "ndcg_at_5": 0.8812,
+        "mrr_at_10": 0.8625
+      },
+      "jeu de référence / seuil": {
+        "n": 6,
+        "recall_at_1": 0.5,
+        "recall_at_5": 0.8333,
+        "ndcg_at_5": 0.6696,
+        "mrr_at_10": 0.6444
+      },
+      "jeu de référence / filtre": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / puissance": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "jeu de référence / signification": {
+        "n": 6,
+        "recall_at_1": 0.6667,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8552,
+        "mrr_at_10": 0.8056
+      },
+      "questions difficiles": {
+        "n": 60,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / symptome": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / inverse": {
+        "n": 6,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / sans_tiret": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / fautes": {
+        "n": 12,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "questions difficiles / indirecte": {
+        "n": 18,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    }
+  },
+  "rerank_ms": {
+    "origine": {
+      "median": 1866,
+      "p95": 2449
+    },
+    "adapté v1": {
+      "median": 1857,
+      "p95": 2407
+    },
+    "adapté v2": {
+      "median": 1859,
+      "p95": 2433
+    }
+  },
+  "degraded": {
+    "origine": [
+      {
+        "set": "formulations nouvelles",
+        "question": "Donne-moi le seuil d'alarme orange pour C-209.",
+        "kind": "seuil",
+        "document_id": "manuel_compresseur_c209",
+        "page": 2,
+        "sans": 1,
+        "origine": 6,
+        "adapté v1": 6,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Donne-moi le seuil d'alarme rouge pour C-209.",
+        "kind": "seuil",
+        "document_id": "manuel_compresseur_c209",
+        "page": 2,
+        "sans": 1,
+        "origine": 6,
+        "adapté v1": 6,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Affiche la figure du panneau de C-209.",
+        "kind": "panneau",
+        "document_id": "manuel_compresseur_c209",
+        "page": 4,
+        "sans": 2,
+        "origine": 5,
+        "adapté v1": 5,
+        "adapté v2": 1
+      },
+      {
+        "set": "questions difficiles",
+        "question": "C-201 monte en température, à combien de degrés faut-il l'arrêter ?",
+        "document_id": "manuel_compresseur_c201",
+        "kind": "symptome",
+        "page": 2,
+        "sans": 1,
+        "origine": 3,
+        "adapté v1": 1,
+        "adapté v2": 1
+      }
+    ],
+    "adapté v1": [
+      {
+        "set": "formulations nouvelles",
+        "question": "Existe-t-il une vue du tableau de commande de P-109 ?",
+        "kind": "panneau",
+        "document_id": "manuel_pompe_p109",
+        "page": 4,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 2,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Existe-t-il une vue du tableau de commande de P-118 ?",
+        "kind": "panneau",
+        "document_id": "manuel_pompe_p118",
+        "page": 4,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 2,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Donne-moi le seuil d'alarme orange pour C-209.",
+        "kind": "seuil",
+        "document_id": "manuel_compresseur_c209",
+        "page": 2,
+        "sans": 1,
+        "origine": 6,
+        "adapté v1": 6,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Donne-moi le seuil d'alarme rouge pour C-209.",
+        "kind": "seuil",
+        "document_id": "manuel_compresseur_c209",
+        "page": 2,
+        "sans": 1,
+        "origine": 6,
+        "adapté v1": 6,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Affiche la figure du panneau de C-209.",
+        "kind": "panneau",
+        "document_id": "manuel_compresseur_c209",
+        "page": 4,
+        "sans": 2,
+        "origine": 5,
+        "adapté v1": 5,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Existe-t-il une vue du tableau de commande de C-209 ?",
+        "kind": "panneau",
+        "document_id": "manuel_compresseur_c209",
+        "page": 4,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 2,
+        "adapté v2": 1
+      },
+      {
+        "set": "formulations nouvelles",
+        "question": "Existe-t-il une vue du tableau de commande de C-218 ?",
+        "kind": "panneau",
+        "document_id": "manuel_compresseur_c218",
+        "page": 4,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 2,
+        "adapté v2": 1
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-201 ?",
+        "document_id": "manuel_compresseur_c201",
+        "kind": "seuil",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 3,
+        "adapté v2": 6
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Quelle est la puissance nominale de la compresseur a vis C-201 ?",
+        "document_id": "manuel_compresseur_c201",
+        "kind": "puissance",
+        "page": 1,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 3,
+        "adapté v2": 1
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-209 ?",
+        "document_id": "manuel_compresseur_c209",
+        "kind": "seuil",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 2,
+        "adapté v2": 2
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Que signifie le voyant orange sur la compresseur a vis C-201 ?",
+        "document_id": "manuel_compresseur_c201",
+        "kind": "signification",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 3,
+        "adapté v2": 3
+      }
+    ],
+    "adapté v2": [
+      {
+        "set": "jeu de référence",
+        "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-201 ?",
+        "document_id": "manuel_compresseur_c201",
+        "kind": "seuil",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 3,
+        "adapté v2": 6
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-209 ?",
+        "document_id": "manuel_compresseur_c209",
+        "kind": "seuil",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 2,
+        "adapté v2": 2
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-218 ?",
+        "document_id": "manuel_compresseur_c218",
+        "kind": "seuil",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 1,
+        "adapté v2": 5
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Que signifie le voyant orange sur la compresseur a vis C-201 ?",
+        "document_id": "manuel_compresseur_c201",
+        "kind": "signification",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 3,
+        "adapté v2": 3
+      },
+      {
+        "set": "jeu de référence",
+        "question": "Que signifie le voyant orange sur la compresseur a vis C-209 ?",
+        "document_id": "manuel_compresseur_c209",
+        "kind": "signification",
+        "page": 2,
+        "sans": 1,
+        "origine": 1,
+        "adapté v1": 1,
+        "adapté v2": 2
+      }
+    ]
+  },
+  "details": [
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant orange de l'équipement P-101 ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin orange vient de s'allumer sur P-101, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur P-101, quand le voyant orange s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme orange pour P-101.",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si P-101 affiche le voyant orange ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme orange sur P-101 ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant rouge de l'équipement P-101 ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin rouge vient de s'allumer sur P-101, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur P-101, quand le voyant rouge s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme rouge pour P-101.",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si P-101 affiche le voyant rouge ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme rouge sur P-101 ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p101",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la durée de vie du filtre sur P-101 ?",
+      "kind": "filtre",
+      "document_id": "manuel_pompe_p101",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le filtre de P-101 se remplace au bout de combien de temps ?",
+      "kind": "filtre",
+      "document_id": "manuel_pompe_p101",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "À quel moment vidanger P-101 ?",
+      "kind": "vidange",
+      "document_id": "manuel_pompe_p101",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la fréquence de vidange pour P-101 ?",
+      "kind": "vidange",
+      "document_id": "manuel_pompe_p101",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "P-101 fait combien de kilowatts ?",
+      "kind": "puissance",
+      "document_id": "manuel_pompe_p101",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Je cherche la puissance nominale de l'équipement P-101.",
+      "kind": "puissance",
+      "document_id": "manuel_pompe_p101",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Affiche la figure du panneau de P-101.",
+      "kind": "panneau",
+      "document_id": "manuel_pompe_p101",
+      "page": 4,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Existe-t-il une vue du tableau de commande de P-101 ?",
+      "kind": "panneau",
+      "document_id": "manuel_pompe_p101",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant orange de l'équipement P-109 ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin orange vient de s'allumer sur P-109, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur P-109, quand le voyant orange s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme orange pour P-109.",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si P-109 affiche le voyant orange ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme orange sur P-109 ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant rouge de l'équipement P-109 ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin rouge vient de s'allumer sur P-109, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur P-109, quand le voyant rouge s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme rouge pour P-109.",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si P-109 affiche le voyant rouge ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme rouge sur P-109 ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p109",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la durée de vie du filtre sur P-109 ?",
+      "kind": "filtre",
+      "document_id": "manuel_pompe_p109",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le filtre de P-109 se remplace au bout de combien de temps ?",
+      "kind": "filtre",
+      "document_id": "manuel_pompe_p109",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "À quel moment vidanger P-109 ?",
+      "kind": "vidange",
+      "document_id": "manuel_pompe_p109",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la fréquence de vidange pour P-109 ?",
+      "kind": "vidange",
+      "document_id": "manuel_pompe_p109",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "P-109 fait combien de kilowatts ?",
+      "kind": "puissance",
+      "document_id": "manuel_pompe_p109",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Je cherche la puissance nominale de l'équipement P-109.",
+      "kind": "puissance",
+      "document_id": "manuel_pompe_p109",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Affiche la figure du panneau de P-109.",
+      "kind": "panneau",
+      "document_id": "manuel_pompe_p109",
+      "page": 4,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Existe-t-il une vue du tableau de commande de P-109 ?",
+      "kind": "panneau",
+      "document_id": "manuel_pompe_p109",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 2,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant orange de l'équipement P-118 ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin orange vient de s'allumer sur P-118, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur P-118, quand le voyant orange s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme orange pour P-118.",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si P-118 affiche le voyant orange ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme orange sur P-118 ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant rouge de l'équipement P-118 ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin rouge vient de s'allumer sur P-118, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur P-118, quand le voyant rouge s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme rouge pour P-118.",
+      "kind": "seuil",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si P-118 affiche le voyant rouge ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme rouge sur P-118 ?",
+      "kind": "action",
+      "document_id": "manuel_pompe_p118",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la durée de vie du filtre sur P-118 ?",
+      "kind": "filtre",
+      "document_id": "manuel_pompe_p118",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le filtre de P-118 se remplace au bout de combien de temps ?",
+      "kind": "filtre",
+      "document_id": "manuel_pompe_p118",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "À quel moment vidanger P-118 ?",
+      "kind": "vidange",
+      "document_id": "manuel_pompe_p118",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la fréquence de vidange pour P-118 ?",
+      "kind": "vidange",
+      "document_id": "manuel_pompe_p118",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "P-118 fait combien de kilowatts ?",
+      "kind": "puissance",
+      "document_id": "manuel_pompe_p118",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Je cherche la puissance nominale de l'équipement P-118.",
+      "kind": "puissance",
+      "document_id": "manuel_pompe_p118",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Affiche la figure du panneau de P-118.",
+      "kind": "panneau",
+      "document_id": "manuel_pompe_p118",
+      "page": 4,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Existe-t-il une vue du tableau de commande de P-118 ?",
+      "kind": "panneau",
+      "document_id": "manuel_pompe_p118",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 2,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant orange de l'équipement C-201 ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin orange vient de s'allumer sur C-201, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur C-201, quand le voyant orange s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme orange pour C-201.",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si C-201 affiche le voyant orange ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme orange sur C-201 ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant rouge de l'équipement C-201 ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin rouge vient de s'allumer sur C-201, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur C-201, quand le voyant rouge s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme rouge pour C-201.",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si C-201 affiche le voyant rouge ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme rouge sur C-201 ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c201",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la durée de vie du filtre sur C-201 ?",
+      "kind": "filtre",
+      "document_id": "manuel_compresseur_c201",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le filtre de C-201 se remplace au bout de combien de temps ?",
+      "kind": "filtre",
+      "document_id": "manuel_compresseur_c201",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "À quel moment vidanger C-201 ?",
+      "kind": "vidange",
+      "document_id": "manuel_compresseur_c201",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la fréquence de vidange pour C-201 ?",
+      "kind": "vidange",
+      "document_id": "manuel_compresseur_c201",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "C-201 fait combien de kilowatts ?",
+      "kind": "puissance",
+      "document_id": "manuel_compresseur_c201",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Je cherche la puissance nominale de l'équipement C-201.",
+      "kind": "puissance",
+      "document_id": "manuel_compresseur_c201",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Affiche la figure du panneau de C-201.",
+      "kind": "panneau",
+      "document_id": "manuel_compresseur_c201",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Existe-t-il une vue du tableau de commande de C-201 ?",
+      "kind": "panneau",
+      "document_id": "manuel_compresseur_c201",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant orange de l'équipement C-209 ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin orange vient de s'allumer sur C-209, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur C-209, quand le voyant orange s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme orange pour C-209.",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 6,
+      "adapté v1": 6,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si C-209 affiche le voyant orange ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme orange sur C-209 ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant rouge de l'équipement C-209 ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin rouge vient de s'allumer sur C-209, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur C-209, quand le voyant rouge s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme rouge pour C-209.",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 6,
+      "adapté v1": 6,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si C-209 affiche le voyant rouge ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme rouge sur C-209 ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c209",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la durée de vie du filtre sur C-209 ?",
+      "kind": "filtre",
+      "document_id": "manuel_compresseur_c209",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le filtre de C-209 se remplace au bout de combien de temps ?",
+      "kind": "filtre",
+      "document_id": "manuel_compresseur_c209",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "À quel moment vidanger C-209 ?",
+      "kind": "vidange",
+      "document_id": "manuel_compresseur_c209",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la fréquence de vidange pour C-209 ?",
+      "kind": "vidange",
+      "document_id": "manuel_compresseur_c209",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "C-209 fait combien de kilowatts ?",
+      "kind": "puissance",
+      "document_id": "manuel_compresseur_c209",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Je cherche la puissance nominale de l'équipement C-209.",
+      "kind": "puissance",
+      "document_id": "manuel_compresseur_c209",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Affiche la figure du panneau de C-209.",
+      "kind": "panneau",
+      "document_id": "manuel_compresseur_c209",
+      "page": 4,
+      "sans": 2,
+      "origine": 5,
+      "adapté v1": 5,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Existe-t-il une vue du tableau de commande de C-209 ?",
+      "kind": "panneau",
+      "document_id": "manuel_compresseur_c209",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 2,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant orange de l'équipement C-218 ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin orange vient de s'allumer sur C-218, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur C-218, quand le voyant orange s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme orange pour C-218.",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si C-218 affiche le voyant orange ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme orange sur C-218 ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Comment interpréter l'allumage du voyant rouge de l'équipement C-218 ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le témoin rouge vient de s'allumer sur C-218, quel est le problème signalé ?",
+      "kind": "signification",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Sur C-218, quand le voyant rouge s'allume-t-il exactement ?",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Donne-moi le seuil d'alarme rouge pour C-218.",
+      "kind": "seuil",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle procédure suivre si C-218 affiche le voyant rouge ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelles vérifications faire après une alarme rouge sur C-218 ?",
+      "kind": "action",
+      "document_id": "manuel_compresseur_c218",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la durée de vie du filtre sur C-218 ?",
+      "kind": "filtre",
+      "document_id": "manuel_compresseur_c218",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Le filtre de C-218 se remplace au bout de combien de temps ?",
+      "kind": "filtre",
+      "document_id": "manuel_compresseur_c218",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "À quel moment vidanger C-218 ?",
+      "kind": "vidange",
+      "document_id": "manuel_compresseur_c218",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Quelle est la fréquence de vidange pour C-218 ?",
+      "kind": "vidange",
+      "document_id": "manuel_compresseur_c218",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "C-218 fait combien de kilowatts ?",
+      "kind": "puissance",
+      "document_id": "manuel_compresseur_c218",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Je cherche la puissance nominale de l'équipement C-218.",
+      "kind": "puissance",
+      "document_id": "manuel_compresseur_c218",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Affiche la figure du panneau de C-218.",
+      "kind": "panneau",
+      "document_id": "manuel_compresseur_c218",
+      "page": 4,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "formulations nouvelles",
+      "question": "Existe-t-il une vue du tableau de commande de C-218 ?",
+      "kind": "panneau",
+      "document_id": "manuel_compresseur_c218",
+      "page": 4,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 2,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quel est le seuil du voyant orange sur la pompe centrifuge P-101 ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "seuil",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "A quelle frequence remplacer le filtre de la P-101 ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "filtre",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quelle est la puissance nominale de la pompe centrifuge P-101 ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "puissance",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quel est le seuil du voyant orange sur la pompe centrifuge P-109 ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "seuil",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "A quelle frequence remplacer le filtre de la P-109 ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "filtre",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quelle est la puissance nominale de la pompe centrifuge P-109 ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "puissance",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quel est le seuil du voyant orange sur la pompe centrifuge P-118 ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "seuil",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "A quelle frequence remplacer le filtre de la P-118 ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "filtre",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quelle est la puissance nominale de la pompe centrifuge P-118 ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "puissance",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-201 ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "seuil",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 3,
+      "adapté v2": 6
+    },
+    {
+      "set": "jeu de référence",
+      "question": "A quelle frequence remplacer le filtre de la C-201 ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "filtre",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quelle est la puissance nominale de la compresseur a vis C-201 ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "puissance",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 3,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-209 ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "seuil",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 2,
+      "adapté v2": 2
+    },
+    {
+      "set": "jeu de référence",
+      "question": "A quelle frequence remplacer le filtre de la C-209 ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "filtre",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quelle est la puissance nominale de la compresseur a vis C-209 ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "puissance",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quel est le seuil du voyant orange sur la compresseur a vis C-218 ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "seuil",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 5
+    },
+    {
+      "set": "jeu de référence",
+      "question": "A quelle frequence remplacer le filtre de la C-218 ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "filtre",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Quelle est la puissance nominale de la compresseur a vis C-218 ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "puissance",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Que signifie le voyant orange sur la pompe centrifuge P-101 ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "signification",
+      "page": 2,
+      "sans": 5,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Que signifie le voyant orange sur la pompe centrifuge P-109 ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "signification",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Que signifie le voyant orange sur la pompe centrifuge P-118 ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "signification",
+      "page": 2,
+      "sans": 2,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Que signifie le voyant orange sur la compresseur a vis C-201 ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "signification",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 3,
+      "adapté v2": 3
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Que signifie le voyant orange sur la compresseur a vis C-209 ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "signification",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 2
+    },
+    {
+      "set": "jeu de référence",
+      "question": "Que signifie le voyant orange sur la compresseur a vis C-218 ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "signification",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La P-101 chauffe anormalement, à partir de combien de degrés faut-il s'inquiéter ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Ça goutte sous la P-101, quel débit de fuite est toléré ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Quel voyant de la P-101 signale une fuite ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "inverse",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "seuil orange P101",
+      "document_id": "manuel_pompe_p101",
+      "kind": "sans_tiret",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "puissance P101",
+      "document_id": "manuel_pompe_p101",
+      "kind": "sans_tiret",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "cest koi le seuil du voyan rouge sur la P-101",
+      "document_id": "manuel_pompe_p101",
+      "kind": "fautes",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "kan changer le filtre P-101",
+      "document_id": "manuel_pompe_p101",
+      "kind": "fautes",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Mon collègue a vu une lumière orange sur P-101 en prenant son poste : quelle valeur a été franchie ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La dernière vidange de P-101 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "indirecte",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Le voyant vert de P-101 est allumé, la situation est-elle normale ?",
+      "document_id": "manuel_pompe_p101",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La P-109 chauffe anormalement, à partir de combien de degrés faut-il s'inquiéter ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Ça goutte sous la P-109, quel débit de fuite est toléré ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Quel voyant de la P-109 signale une fuite ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "inverse",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "seuil orange P109",
+      "document_id": "manuel_pompe_p109",
+      "kind": "sans_tiret",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "puissance P109",
+      "document_id": "manuel_pompe_p109",
+      "kind": "sans_tiret",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "cest koi le seuil du voyan rouge sur la P-109",
+      "document_id": "manuel_pompe_p109",
+      "kind": "fautes",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "kan changer le filtre P-109",
+      "document_id": "manuel_pompe_p109",
+      "kind": "fautes",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Mon collègue a vu une lumière orange sur P-109 en prenant son poste : quelle valeur a été franchie ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La dernière vidange de P-109 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "indirecte",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Le voyant vert de P-109 est allumé, la situation est-elle normale ?",
+      "document_id": "manuel_pompe_p109",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La P-118 chauffe anormalement, à partir de combien de degrés faut-il s'inquiéter ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Ça goutte sous la P-118, quel débit de fuite est toléré ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Quel voyant de la P-118 signale une fuite ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "inverse",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "seuil orange P118",
+      "document_id": "manuel_pompe_p118",
+      "kind": "sans_tiret",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "puissance P118",
+      "document_id": "manuel_pompe_p118",
+      "kind": "sans_tiret",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "cest koi le seuil du voyan rouge sur la P-118",
+      "document_id": "manuel_pompe_p118",
+      "kind": "fautes",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "kan changer le filtre P-118",
+      "document_id": "manuel_pompe_p118",
+      "kind": "fautes",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Mon collègue a vu une lumière orange sur P-118 en prenant son poste : quelle valeur a été franchie ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La dernière vidange de P-118 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "indirecte",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Le voyant vert de P-118 est allumé, la situation est-elle normale ?",
+      "document_id": "manuel_pompe_p118",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "L'huile de C-201 manque de pression, quelle est la limite basse ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "C-201 monte en température, à combien de degrés faut-il l'arrêter ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 3,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Quel voyant de C-201 signale un manque de pression d'huile ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "inverse",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "seuil orange C201",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "sans_tiret",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "puissance C201",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "sans_tiret",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "cest koi le seuil du voyan rouge sur la C-201",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "fautes",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "kan changer le filtre C-201",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "fautes",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Mon collègue a vu une lumière orange sur C-201 en prenant son poste : quelle valeur a été franchie ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La dernière vidange de C-201 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "indirecte",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Le voyant vert de C-201 est allumé, la situation est-elle normale ?",
+      "document_id": "manuel_compresseur_c201",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "L'huile de C-209 manque de pression, quelle est la limite basse ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "C-209 monte en température, à combien de degrés faut-il l'arrêter ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Quel voyant de C-209 signale un manque de pression d'huile ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "inverse",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "seuil orange C209",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "sans_tiret",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "puissance C209",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "sans_tiret",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "cest koi le seuil du voyan rouge sur la C-209",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "fautes",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "kan changer le filtre C-209",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "fautes",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Mon collègue a vu une lumière orange sur C-209 en prenant son poste : quelle valeur a été franchie ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La dernière vidange de C-209 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "indirecte",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Le voyant vert de C-209 est allumé, la situation est-elle normale ?",
+      "document_id": "manuel_compresseur_c209",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "L'huile de C-218 manque de pression, quelle est la limite basse ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "C-218 monte en température, à combien de degrés faut-il l'arrêter ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "symptome",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Quel voyant de C-218 signale un manque de pression d'huile ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "inverse",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "seuil orange C218",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "sans_tiret",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "puissance C218",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "sans_tiret",
+      "page": 1,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "cest koi le seuil du voyan rouge sur la C-218",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "fautes",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "kan changer le filtre C-218",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "fautes",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Mon collègue a vu une lumière orange sur C-218 en prenant son poste : quelle valeur a été franchie ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "La dernière vidange de C-218 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "indirecte",
+      "page": 3,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    },
+    {
+      "set": "questions difficiles",
+      "question": "Le voyant vert de C-218 est allumé, la situation est-elle normale ?",
+      "document_id": "manuel_compresseur_c218",
+      "kind": "indirecte",
+      "page": 2,
+      "sans": 1,
+      "origine": 1,
+      "adapté v1": 1,
+      "adapté v2": 1
+    }
+  ]
+}

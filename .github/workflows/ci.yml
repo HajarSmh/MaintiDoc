@@ -21,7 +21,7 @@ jobs:
           uv venv
           uv export --frozen --no-emit-project --no-hashes | grep -E '^torch==' > torch.txt
           uv export --frozen --no-emit-project --no-hashes --extra dev --extra ui --prune torch -o requirements.txt
-          uv pip install -r torch.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          uv pip install --torch-backend cpu -r torch.txt
           uv pip install -r requirements.txt
       - name: Tests unitaires, d'intégration et de sécurité
         run: .venv/bin/python -m pytest -q

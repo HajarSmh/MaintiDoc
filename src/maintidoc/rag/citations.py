@@ -19,6 +19,11 @@ def unsupported_numbers(answer: str, allowed_text: str) -> list[str]:
     return sorted({_norm(n) for n in _NUM.findall(_THOUSANDS.sub("", cleaned))} - allowed)
 
 
+def without_page_mentions(answer: str, pages: set[int]) -> str:
+    """Retire « page 3 » si la page 3 est bien citée : c'est une référence, pas une valeur technique."""
+    return re.sub(r"\bp(?:age|\.)\s*(\d+)\b", lambda m: "" if int(m[1]) in pages else m[0], answer, flags=re.IGNORECASE)
+
+
 def normalize_sid(raw: str) -> str | None:
     """Accepte "S1", "[S1]", "s 1", "Source 1", "source S1" ou "1" ; refuse tout le reste."""
     m = (re.search(r"\bS\s*(\d+)\b", raw, re.IGNORECASE)

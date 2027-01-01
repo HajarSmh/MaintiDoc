@@ -1,0 +1,34 @@
+{
+  "train": {
+    "n": 696,
+    "negatives": {
+      "recherche_autre_manuel": 356,
+      "recherche_meme_manuel": 340
+    },
+    "kinds": {
+      "puissance": 77,
+      "signification": 171,
+      "filtre": 87,
+      "vidange": 38,
+      "seuil": 174,
+      "panneau": 82,
+      "action": 67
+    }
+  },
+  "val": {
+    "n": 120,
+    "negatives": {
+      "recherche_meme_manuel": 79,
+      "recherche_autre_manuel": 41
+    },
+    "kinds": {
+      "signification": 24,
+      "seuil": 24,
+      "action": 24,
+      "filtre": 12,
+      "vidange": 12,
+      "puissance": 12,
+      "panneau": 12
+    }
+  }
+}

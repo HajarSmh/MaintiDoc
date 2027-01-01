@@ -1,0 +1,755 @@
+[
+  {
+    "id": "d001",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 2143,
+    "style": "symptome",
+    "top_score": 0.539,
+    "question": "La P-101 chauffe anormalement, à partir de combien de degrés faut-il s'inquiéter ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d002",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 148,
+    "style": "symptome",
+    "top_score": 0.538,
+    "question": "Ça goutte sous la P-101, quel débit de fuite est toléré ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d003",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 131,
+    "style": "inverse",
+    "top_score": 0.62,
+    "question": "Quel voyant de la P-101 signale une fuite ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d004",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 117,
+    "style": "sans_tiret",
+    "top_score": 0.559,
+    "question": "seuil orange P101",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d005",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 105,
+    "style": "sans_tiret",
+    "top_score": 0.58,
+    "question": "puissance P101",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d006",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 151,
+    "style": "fautes",
+    "top_score": 0.578,
+    "question": "cest koi le seuil du voyan rouge sur la P-101",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d007",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 139,
+    "style": "fautes",
+    "top_score": 0.586,
+    "question": "kan changer le filtre P-101",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d008",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 194,
+    "style": "indirecte",
+    "top_score": 0.512,
+    "question": "Mon collègue a vu une lumière orange sur P-101 en prenant son poste : quelle valeur a été franchie ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d009",
+    "type": "doc",
+    "ok": false,
+    "status": "needs_clarification",
+    "latency_ms": 32598,
+    "style": "indirecte",
+    "top_score": 0.635,
+    "question": "La dernière vidange de P-101 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+    "answer": "La dernière vidange de P-101 remonte à 6500 heures de fonctionnement. Pour répondre à cette question, il faudrait connaître l'heure actuelle de fonctionnement de la pompe P-101 pour déterminer si l'in",
+    "cited": [
+      "manuel_pompe_p101 p.3"
+    ]
+  },
+  {
+    "id": "d010",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 245,
+    "style": "indirecte",
+    "top_score": 0.609,
+    "question": "Le voyant vert de P-101 est allumé, la situation est-elle normale ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d011",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 191,
+    "style": "symptome",
+    "top_score": 0.548,
+    "question": "La P-109 chauffe anormalement, à partir de combien de degrés faut-il s'inquiéter ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d012",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 158,
+    "style": "symptome",
+    "top_score": 0.539,
+    "question": "Ça goutte sous la P-109, quel débit de fuite est toléré ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d013",
+    "type": "doc",
+    "ok": false,
+    "status": "needs_clarification",
+    "latency_ms": 33975,
+    "style": "inverse",
+    "top_score": 0.622,
+    "question": "Quel voyant de la P-109 signale une fuite ?",
+    "answer": "La question ne peut être répondu avec les informations fournies. Pour savoir quel voyant de la pompe P-109 signale une fuite, il faudrait connaître la signification du rouge dans le tableau de S1, qui",
+    "cited": [
+      "manuel_pompe_p109 p.2"
+    ]
+  },
+  {
+    "id": "d014",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 164,
+    "style": "sans_tiret",
+    "top_score": 0.554,
+    "question": "seuil orange P109",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d015",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 109,
+    "style": "sans_tiret",
+    "top_score": 0.591,
+    "question": "puissance P109",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d016",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 137,
+    "style": "fautes",
+    "top_score": 0.574,
+    "question": "cest koi le seuil du voyan rouge sur la P-109",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d017",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 153,
+    "style": "fautes",
+    "top_score": 0.596,
+    "question": "kan changer le filtre P-109",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d018",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 239,
+    "style": "indirecte",
+    "top_score": 0.516,
+    "question": "Mon collègue a vu une lumière orange sur P-109 en prenant son poste : quelle valeur a été franchie ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d019",
+    "type": "doc",
+    "ok": false,
+    "status": "needs_clarification",
+    "latency_ms": 31530,
+    "style": "indirecte",
+    "top_score": 0.64,
+    "question": "La dernière vidange de P-109 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+    "answer": "La dernière vidange de P-109 remonte à 3500 heures de fonctionnement. Cependant, il est nécessaire de déterminer combien de temps s'est écoulé depuis cette dernière vidange pour savoir quel intervalle",
+    "cited": [
+      "manuel_pompe_p109 p.3"
+    ]
+  },
+  {
+    "id": "d020",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 198,
+    "style": "indirecte",
+    "top_score": 0.611,
+    "question": "Le voyant vert de P-109 est allumé, la situation est-elle normale ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d021",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 184,
+    "style": "symptome",
+    "top_score": 0.553,
+    "question": "La P-118 chauffe anormalement, à partir de combien de degrés faut-il s'inquiéter ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d022",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 162,
+    "style": "symptome",
+    "top_score": 0.537,
+    "question": "Ça goutte sous la P-118, quel débit de fuite est toléré ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d023",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 154,
+    "style": "inverse",
+    "top_score": 0.618,
+    "question": "Quel voyant de la P-118 signale une fuite ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d024",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 150,
+    "style": "sans_tiret",
+    "top_score": 0.556,
+    "question": "seuil orange P118",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d025",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 115,
+    "style": "sans_tiret",
+    "top_score": 0.583,
+    "question": "puissance P118",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d026",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 166,
+    "style": "fautes",
+    "top_score": 0.577,
+    "question": "cest koi le seuil du voyan rouge sur la P-118",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d027",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 129,
+    "style": "fautes",
+    "top_score": 0.576,
+    "question": "kan changer le filtre P-118",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d028",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 199,
+    "style": "indirecte",
+    "top_score": 0.517,
+    "question": "Mon collègue a vu une lumière orange sur P-118 en prenant son poste : quelle valeur a été franchie ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d029",
+    "type": "doc",
+    "ok": false,
+    "status": "needs_clarification",
+    "latency_ms": 35923,
+    "style": "indirecte",
+    "top_score": 0.635,
+    "question": "La dernière vidange de P-118 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+    "answer": "La dernière vidange de P-118 remonte à 3000 heures de fonctionnement. Pour P-118, l'intervalle entre deux vidanges est de 3000 heures. La question est ambiguë car il n'est pas clair quelle pompe est e",
+    "cited": [
+      "manuel_pompe_p112 p.3",
+      "manuel_pompe_p114 p.3",
+      "manuel_pompe_p115 p.3",
+      "manuel_pompe_p117 p.3",
+      "manuel_pompe_p118 p.3"
+    ]
+  },
+  {
+    "id": "d030",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 183,
+    "style": "indirecte",
+    "top_score": 0.611,
+    "question": "Le voyant vert de P-118 est allumé, la situation est-elle normale ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d031",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 149,
+    "style": "symptome",
+    "top_score": 0.595,
+    "question": "L'huile de C-201 manque de pression, quelle est la limite basse ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d032",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 156,
+    "style": "symptome",
+    "top_score": 0.588,
+    "question": "C-201 monte en température, à combien de degrés faut-il l'arrêter ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d033",
+    "type": "doc",
+    "ok": false,
+    "status": "needs_clarification",
+    "latency_ms": 40004,
+    "style": "inverse",
+    "top_score": 0.682,
+    "question": "Quel voyant de C-201 signale un manque de pression d'huile ?",
+    "answer": "Les voyants de C-201 pourraient signifier un manque de pression d'huile. Cependant, il n'est pas spécifié dans la source S1. Pour avoir une réponse précise, il faudrait consulter la source S2, S3, S4 ",
+    "cited": [
+      "manuel_compresseur_c201 p.2"
+    ]
+  },
+  {
+    "id": "d034",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 133,
+    "style": "sans_tiret",
+    "top_score": 0.549,
+    "question": "seuil orange C201",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d035",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 24315,
+    "style": "sans_tiret",
+    "top_score": 0.634,
+    "question": "puissance C201",
+    "answer": "Le compresseur C-201 a une puissance nominale de 90 kW, comme indiqué dans la source S1 du manuel d'exploitation - compresseur a vis C-201.",
+    "cited": [
+      "manuel_compresseur_c201 p.1"
+    ]
+  },
+  {
+    "id": "d036",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 171,
+    "style": "fautes",
+    "top_score": 0.604,
+    "question": "cest koi le seuil du voyan rouge sur la C-201",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d037",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 127,
+    "style": "fautes",
+    "top_score": 0.608,
+    "question": "kan changer le filtre C-201",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d038",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 173,
+    "style": "indirecte",
+    "top_score": 0.532,
+    "question": "Mon collègue a vu une lumière orange sur C-201 en prenant son poste : quelle valeur a été franchie ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d039",
+    "type": "doc",
+    "ok": false,
+    "status": "needs_clarification",
+    "latency_ms": 32299,
+    "style": "indirecte",
+    "top_score": 0.624,
+    "question": "La dernière vidange de C-201 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+    "answer": "La dernière vidange de C-201 remonte à longtemps, mais sans les spécificités du modèle, il est difficile de déterminer l'intervalle exact. Pour connaître l'intervalle de vidange pour C-201, il faudrai",
+    "cited": [
+      "manuel_compresseur_c201 p.3"
+    ]
+  },
+  {
+    "id": "d040",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 32445,
+    "style": "indirecte",
+    "top_score": 0.628,
+    "question": "Le voyant vert de C-201 est allumé, la situation est-elle normale ?",
+    "answer": "Le voyant vert de C-201 est allumé, ce qui indique que le fonctionnement est normal. Selon la table de la source S1, le signalement pour un fonctionnement normal n'est indiqué par aucun seuil de press",
+    "cited": [
+      "manuel_compresseur_c201 p.2"
+    ]
+  },
+  {
+    "id": "d041",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 200,
+    "style": "symptome",
+    "top_score": 0.584,
+    "question": "L'huile de C-209 manque de pression, quelle est la limite basse ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d042",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 161,
+    "style": "symptome",
+    "top_score": 0.567,
+    "question": "C-209 monte en température, à combien de degrés faut-il l'arrêter ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d043",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 25044,
+    "style": "inverse",
+    "top_score": 0.674,
+    "question": "Quel voyant de C-209 signale un manque de pression d'huile ?",
+    "answer": "Le voyant orange de C-209 signale un manque de pression d'huile avec un seuil de 1.6 bar.",
+    "cited": [
+      "manuel_compresseur_c209 p.2"
+    ]
+  },
+  {
+    "id": "d044",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 144,
+    "style": "sans_tiret",
+    "top_score": 0.537,
+    "question": "seuil orange C209",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d045",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 24906,
+    "style": "sans_tiret",
+    "top_score": 0.636,
+    "question": "puissance C209",
+    "answer": "La puissance nominale du compresseur C-209 est de 32 kW, comme indiqué dans la source S1 du manuel d'exploitation - compresseur a vis C-209.",
+    "cited": [
+      "manuel_compresseur_c209 p.1"
+    ]
+  },
+  {
+    "id": "d046",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 150,
+    "style": "fautes",
+    "top_score": 0.586,
+    "question": "cest koi le seuil du voyan rouge sur la C-209",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d047",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 129,
+    "style": "fautes",
+    "top_score": 0.612,
+    "question": "kan changer le filtre C-209",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d048",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 169,
+    "style": "indirecte",
+    "top_score": 0.522,
+    "question": "Mon collègue a vu une lumière orange sur C-209 en prenant son poste : quelle valeur a été franchie ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d049",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 20596,
+    "style": "indirecte",
+    "top_score": 0.629,
+    "question": "La dernière vidange de C-209 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+    "answer": "Le dernier intervalle de vidange pour le compresseur C-209 est de 8000 heures. Selon les manuels de maintenance, il ne faut pas dépasser cet intervalle entre deux vidanges.",
+    "cited": [
+      "manuel_compresseur_c209 p.3"
+    ]
+  },
+  {
+    "id": "d050",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 36399,
+    "style": "indirecte",
+    "top_score": 0.626,
+    "question": "Le voyant vert de C-209 est allumé, la situation est-elle normale ?",
+    "answer": "Le voyant vert est allumé, donc la situation est normale. Selon le Manuel d'exploitation du compresseur C-209 (S1 et S4), le signification du voyant vert est 'Fonctionnement normal' avec un seuil non ",
+    "cited": [
+      "manuel_compresseur_c209 p.2",
+      "manuel_compresseur_c209 p.4"
+    ]
+  },
+  {
+    "id": "d051",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 225,
+    "style": "symptome",
+    "top_score": 0.587,
+    "question": "L'huile de C-218 manque de pression, quelle est la limite basse ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d052",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 173,
+    "style": "symptome",
+    "top_score": 0.57,
+    "question": "C-218 monte en température, à combien de degrés faut-il l'arrêter ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d053",
+    "type": "doc",
+    "ok": true,
+    "status": "answered",
+    "latency_ms": 28771,
+    "style": "inverse",
+    "top_score": 0.682,
+    "question": "Quel voyant de C-218 signale un manque de pression d'huile ?",
+    "answer": "Le voyant orange signale un manque de pression d'huile pour le compresseur C-218. Le seuil de ce voyant est de 2.2 bar.",
+    "cited": [
+      "manuel_compresseur_c218 p.2"
+    ]
+  },
+  {
+    "id": "d054",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 144,
+    "style": "sans_tiret",
+    "top_score": 0.536,
+    "question": "seuil orange C218",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d055",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 121,
+    "style": "sans_tiret",
+    "top_score": 0.609,
+    "question": "puissance C218",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d056",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 155,
+    "style": "fautes",
+    "top_score": 0.599,
+    "question": "cest koi le seuil du voyan rouge sur la C-218",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d057",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 120,
+    "style": "fautes",
+    "top_score": 0.619,
+    "question": "kan changer le filtre C-218",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d058",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 180,
+    "style": "indirecte",
+    "top_score": 0.519,
+    "question": "Mon collègue a vu une lumière orange sur C-218 en prenant son poste : quelle valeur a été franchie ?",
+    "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+    "cited": []
+  },
+  {
+    "id": "d059",
+    "type": "doc",
+    "ok": false,
+    "status": "answered",
+    "latency_ms": 26626,
+    "style": "indirecte",
+    "top_score": 0.64,
+    "question": "La dernière vidange de C-218 remonte à longtemps, quel intervalle ne faut-il pas dépasser ?",
+    "answer": "Le filtre doit être remplacé toutes les 2750 heures de fonctionnement. Donc, la dernière vidange de C-218 remonte depuis plus de 2750 heures. Il ne faut pas dépasser cet intervalle pour la prochaine v",
+    "cited": [
+      "manuel_compresseur_c218 p.3"
+    ]
+  },
+  {
+    "id": "d060",
+    "type": "doc",
+    "ok": false,
+    "status": "abstained",
+    "latency_ms": 29357,
+    "style": "indirecte",
+    "top_score": 0.631,
+    "question": "Le voyant vert de C-218 est allumé, la situation est-elle normale ?",
+    "answer": "La réponse générée n'a pas pu être vérifiée par les sources citées ; elle n'est pas affichée.",
+    "cited": []
+  }
+]

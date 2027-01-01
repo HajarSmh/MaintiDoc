@@ -42,7 +42,10 @@ class Settings:
     rerank_candidates: int = int(os.getenv("RERANK_CANDIDATES", "20"))
     # --- recherche / abstention ---
     top_k: int = int(os.getenv("TOP_K", "5"))
-    min_score: float = float(os.getenv("MIN_SCORE", "0.62"))   # PROVISOIRE : à calibrer (voir rapport)
+    min_score: float = float(os.getenv("MIN_SCORE", "0.62"))   # question sans équipement nommé
+    # Équipement nommé ET présent dans les passages : seuil plus bas, passages des autres équipements écartés (0 = désactivé)
+    min_score_equipment: float = float(os.getenv("MIN_SCORE_EQUIPMENT", "0.50"))
+    equipment_candidates: int = int(os.getenv("EQUIPMENT_CANDIDATES", "20"))
     # --- maintenance (serveur MCP) et agent ---
     maintenance_db: str = os.getenv("MAINTENANCE_DB", "data/maintenance.db")
     approval_ttl_s: int = int(os.getenv("APPROVAL_TTL_S", "900"))          # validité d'une approbation

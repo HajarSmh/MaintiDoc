@@ -1,6 +1,7 @@
 # Déploiement avec Docker Compose
 
-Prévu pour une seule machine. Cette configuration a été validée syntaxiquement ; l'image n'a pas encore été construite.
+Prévu pour une seule machine. L'image a été construite (2,6 Go) ; l'API et l'interface ont été démarrées dans des conteneurs isolés. La pile
+complète, avec Qdrant, Ollama et les modèles téléchargés dans Docker, n'a pas encore été lancée. Prévoir plus de 10 Go de téléchargement.
 
 ## Première installation
 
@@ -62,6 +63,7 @@ docker compose exec api python -c "import urllib.request as u; print(u.urlopen('
 | Régression | Action |
 |---|---|
 | Réponses | remettre `ANSWER_PROMPT` ou `OLLAMA_MODEL`, puis `docker compose up -d` |
+| Abstentions ou réponses sur un équipement nommé | `MIN_SCORE_EQUIPMENT=0` pour revenir au seuil unique, puis `docker compose up -d` |
 | Classement | vider `RERANKER_MODEL`, puis `docker compose up -d` |
 | Code | `git checkout <commit>`, puis `docker compose build` et `docker compose up -d` |
 | Index | restaurer le corpus, puis relancer `preparation` |

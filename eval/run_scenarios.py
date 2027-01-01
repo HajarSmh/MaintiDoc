@@ -66,6 +66,7 @@ class Runner:
             problems.append("citation impossible à ouvrir")
         return dict(id=s["id"], category=s["category"], kind=s["kind"], ok=not problems, problems=problems,
                     status=data["status"], question=s["question"], answer=(data.get("answer") or "")[:300],
+                    uncertainties=data.get("uncertainties"),
                     citations=[f"{c['document_id']} p.{c['page']}" for c in cites], citations_opened=len(cites) - len(bad),
                     visual=data.get("visual"), latency_s=round(latency, 2), error=False)
 

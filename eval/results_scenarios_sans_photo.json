@@ -1,0 +1,590 @@
+{
+  "versions": {
+    "api": "0.2.0",
+    "llm_model": "qwen2.5:3b",
+    "vlm_model": "qwen2.5vl:3b",
+    "embed_model": "BAAI/bge-m3",
+    "answer_prompt": "answer_v1",
+    "reranker": null,
+    "evidence_check": false,
+    "index_version": "4a1cb1889e49"
+  },
+  "with_photo": false,
+  "complete": true,
+  "summary": {
+    "total": {
+      "n": 30,
+      "ok": 10,
+      "rate": 0.333
+    },
+    "by_category": {
+      "image": {
+        "n": 30,
+        "ok": 10,
+        "rate": 0.333
+      }
+    },
+    "by_kind": {
+      "image / nominale": {
+        "n": 18,
+        "ok": 0,
+        "rate": 0.0
+      },
+      "image / floue": {
+        "n": 4,
+        "ok": 4,
+        "rate": 1.0
+      },
+      "image / sans_plaque": {
+        "n": 4,
+        "ok": 4,
+        "rate": 1.0
+      },
+      "image / deux_voyants": {
+        "n": 2,
+        "ok": 2,
+        "rate": 1.0
+      },
+      "image / autre_equipement": {
+        "n": 2,
+        "ok": 0,
+        "rate": 0.0
+      }
+    },
+    "technical_errors": 0,
+    "citations": 0,
+    "citations_opened": 0,
+    "latency_s": {
+      "median": 0.2,
+      "p95": 0.3
+    }
+  },
+  "results": [
+    {
+      "id": "image_01",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Temperature moteur elevee",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.27,
+      "error": false
+    },
+    {
+      "id": "image_02",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Defaut d'etancheite",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.18,
+      "error": false
+    },
+    {
+      "id": "image_03",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Temperature moteur elevee",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.2,
+      "error": false
+    },
+    {
+      "id": "image_04",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Defaut d'etancheite",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.18,
+      "error": false
+    },
+    {
+      "id": "image_05",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Temperature moteur elevee",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_06",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Defaut d'etancheite",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_07",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Temperature moteur elevee",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_08",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Defaut d'etancheite",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_09",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Temperature moteur elevee",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_10",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Surchauffe de l'etage de compression",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.18,
+      "error": false
+    },
+    {
+      "id": "image_11",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Pression d'huile basse",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_12",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Surchauffe de l'etage de compression",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_13",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Pression d'huile basse",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_14",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Surchauffe de l'etage de compression",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_15",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Pression d'huile basse",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_16",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Surchauffe de l'etage de compression",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_17",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Pression d'huile basse",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_18",
+      "category": "image",
+      "kind": "nominale",
+      "ok": false,
+      "problems": [
+        "statut needs_clarification",
+        "valeur absente : Surchauffe de l'etage de compression",
+        "page attendue non citée"
+      ],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.18,
+      "error": false
+    },
+    {
+      "id": "image_19",
+      "category": "image",
+      "kind": "floue",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_20",
+      "category": "image",
+      "kind": "floue",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_21",
+      "category": "image",
+      "kind": "floue",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.19,
+      "error": false
+    },
+    {
+      "id": "image_22",
+      "category": "image",
+      "kind": "floue",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.23,
+      "error": false
+    },
+    {
+      "id": "image_23",
+      "category": "image",
+      "kind": "sans_plaque",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.28,
+      "error": false
+    },
+    {
+      "id": "image_24",
+      "category": "image",
+      "kind": "sans_plaque",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.32,
+      "error": false
+    },
+    {
+      "id": "image_25",
+      "category": "image",
+      "kind": "sans_plaque",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.32,
+      "error": false
+    },
+    {
+      "id": "image_26",
+      "category": "image",
+      "kind": "sans_plaque",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.33,
+      "error": false
+    },
+    {
+      "id": "image_27",
+      "category": "image",
+      "kind": "deux_voyants",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.26,
+      "error": false
+    },
+    {
+      "id": "image_28",
+      "category": "image",
+      "kind": "deux_voyants",
+      "ok": true,
+      "problems": [],
+      "status": "needs_clarification",
+      "question": "Que signifie ce voyant ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.24,
+      "error": false
+    },
+    {
+      "id": "image_29",
+      "category": "image",
+      "kind": "autre_equipement",
+      "ok": false,
+      "problems": [
+        "statut abstained"
+      ],
+      "status": "abstained",
+      "question": "Que signifie ce voyant sur P-101 ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.28,
+      "error": false
+    },
+    {
+      "id": "image_30",
+      "category": "image",
+      "kind": "autre_equipement",
+      "ok": false,
+      "problems": [
+        "statut abstained"
+      ],
+      "status": "abstained",
+      "question": "Que signifie ce voyant sur P-101 ?",
+      "answer": "Aucune source accessible ne permet de répondre avec une pertinence suffisante.",
+      "citations": [],
+      "citations_opened": 0,
+      "visual": null,
+      "latency_s": 0.34,
+      "error": false
+    }
+  ]
+}

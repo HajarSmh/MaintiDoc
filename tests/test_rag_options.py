@@ -109,3 +109,92 @@ def test_index_version_follows_the_content(tmp_path, monkeypatch):
     assert versions.write_index_info(corpus / "manifest.yaml") != first
     versions.forget_corpus(corpus / "manifest.yaml")
     assert versions.index_version().startswith("inconnue")
+
+
+# ------------------------------------------------------------ équipement nommé dans la question ---
+def other(sid, score, model):
+    p = passage(sid, score, doc=f"manuel_pompe_{model.lower().replace('-', '')}")
+    p.payload["doc_title"] = f"Manuel - pompe {model}"
+    return p
+
+
+def test_named_equipment_lowers_the_threshold_and_drops_neighbours(monkeypatch):
+    chain, llm, seen = chain_with(monkeypatch, [other("S1", .60, "P-102"), passage("S2", .55)], [llm_out(sources=["S2"])])
+    out = chain.answer("seuil orange P101", ["techniciens"])
+    assert out.status == "answered" and llm.calls == 1 and out.meta["min_score"] == settings.min_score_equipment
+    assert {r["document_id"] for r in out.meta["retrieved"]} == {"manuel_pompe_p101"}
+    assert seen["k"] == settings.equipment_candidates
+
+
+def test_unknown_equipment_abstains_without_calling_the_model(monkeypatch):
+    chain, llm, _ = chain_with(monkeypatch, [passage("S1", .90)], [llm_out()])
+    out = chain.answer("Quel est le seuil du voyant orange sur P-125 ?", ["techniciens"])
+    assert out.status == "abstained" and "P-125" in out.answer and llm.calls == 0 and not out.citations
+
+
+@pytest.mark.parametrize("question, score", [("Quel est le seuil du voyant orange ?", .60), ("Seuil de P-101 ?", .45)])
+def test_low_scores_still_abstain(monkeypatch, question, score):
+    chain, llm, _ = chain_with(monkeypatch, [passage("S1", score)], [llm_out()])
+    assert chain.answer(question, ["techniciens"]).status == "abstained" and llm.calls == 0
+
+
+def test_equipment_helpers():
+    from maintidoc import equipment
+    assert equipment.normalize_ids("filtre c201 et p 101") == "filtre C-201 et P-101"
+    general = passage("S3", .5, text="Consignation obligatoire")
+    general.payload["doc_title"] = "Consignes générales"
+    assert equipment.about([general], ["P-101"]) == []
+    assert [p.sid for p in equipment.about([passage(), other("S2", .7, "P-102"), general], ["P-101"])] == ["S1", "S3"]
+
+
+def test_identified_equipment_uses_the_schema_without_clarification(monkeypatch):
+    from maintidoc.rag import llm as llm_mod
+    from maintidoc.rag.chain import NAMED_SCHEMA
+    made = {}
+
+    def fake(schema=None):
+        made[schema is NAMED_SCHEMA] = CountingLLM(responses=[llm_out()])
+        return made[schema is NAMED_SCHEMA]
+
+    monkeypatch.setattr(llm_mod, "make_llm", fake)
+    monkeypatch.setattr(retriever, "retrieve", lambda *a, **k: [passage()])
+    monkeypatch.setattr(retriever, "retrieve_visual", lambda *a, **k: [])
+    chain = RagChain(min_score=0.62)
+    chain.answer("Seuil de P-101 ?", ["techniciens"])
+    assert (made[True].calls, made[False].calls) == (1, 0)
+    chain.answer("Seuil du voyant ?", ["techniciens"])
+    assert (made[True].calls, made[False].calls) == (1, 1)
+    assert "needs_clarification" not in NAMED_SCHEMA["properties"]["status"]["enum"]
+    assert "needs_clarification" in json.dumps(llm_mod.strict_schema())
+
+
+def figure(sid="S1"):
+    return passage(sid, .8, FIGURE, page=4)
+
+
+def test_value_read_in_an_uncited_passage_adds_that_source(monkeypatch):
+    chain, _, _ = chain_with(monkeypatch, [figure(), passage("S2", .7)], [llm_out(sources=["S1"])])
+    out = chain.answer("Que signifie le voyant orange sur P-101 ?", ["techniciens"])
+    assert out.status == "answered" and [c.page for c in out.citations] == [4, 2] and out.meta["added_sources"] == ["S2"]
+
+
+def test_value_absent_everywhere_or_from_another_equipment_is_still_rejected(monkeypatch):
+    for extra in (figure("S2"), other("S2", .7, "P-102")):
+        chain, _, _ = chain_with(monkeypatch, [figure(), extra], [llm_out(sources=["S1"])])
+        out = chain.answer("Que signifie le voyant orange sur P-101 ?", ["techniciens"])
+        assert out.status == "abstained" and not out.citations
+
+
+@pytest.mark.parametrize("page, status", [(2, "answered"), (7, "abstained")])
+def test_page_of_a_cited_source_is_not_an_invented_value(monkeypatch, page, status):
+    chain, _, _ = chain_with(monkeypatch, [passage()], [llm_out(answer=f"Le seuil est de 89 °C, page {page}.")])
+    assert chain.answer("Seuil de P-101 ?", ["techniciens"]).status == status
+
+
+def test_other_document_on_the_same_equipment_is_announced(monkeypatch):
+    bulletin = passage("S2", .7, "Voyant orange : seuil 58 °C", doc="bulletin_pompe_p101", page=1)
+    chain, _, _ = chain_with(monkeypatch, [passage(), bulletin], [llm_out()])
+    out = chain.answer("Seuil de P-101 ?", ["techniciens"])
+    assert out.status == "answered" and any("bulletin_pompe_p101 (page 1)" in u for u in out.uncertainties)
+    bulletin.payload["access_groups"] = ["responsables"]
+    assert not chain.answer("Seuil de P-101 ?", ["techniciens"]).uncertainties

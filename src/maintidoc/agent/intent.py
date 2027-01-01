@@ -3,7 +3,8 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-EQUIPMENT_RE = re.compile(r"\b([PC])[\s\-_]?(\d{3})\b", re.IGNORECASE)
+from ..equipment import extract_equipment_ids
+
 FAMILY = {"P": "pompe", "C": "compresseur"}
 
 HISTORY_KEYWORDS = ("historique", "interventions", "intervention precedente", "derniere intervention")
@@ -18,15 +19,6 @@ def _plain(text: str) -> str:
     """Minuscules sans accents, pour comparer des mots-clés."""
     decomposed = unicodedata.normalize("NFKD", text.lower())
     return "".join(c for c in decomposed if not unicodedata.combining(c))
-
-
-def extract_equipment_ids(text: str) -> list[str]:
-    seen: list[str] = []
-    for letter, digits in EQUIPMENT_RE.findall(text):
-        eq = f"{letter.upper()}-{digits}"
-        if eq not in seen:
-            seen.append(eq)
-    return seen
 
 
 @dataclass

@@ -22,8 +22,9 @@ s'abstenir.
 | Risque | Protection | Ce qui reste possible |
 |---|---|---|
 | Réponse fausse mais bien rédigée | source obligatoire, nombres vérifiés, abstention sous un seuil | un nombre exact employé avec un mauvais sens |
-| Photo mal lue | sortie typée, demande de précision en cas de doute, mention « à confirmer » | une plaque lue de travers mais au bon format |
-| Documents contradictoires | règle du prompt `answer_v2`, non activée par défaut | une seule des deux valeurs peut être citée |
+| Photo mal lue | sortie typée, demande de précision en cas de doute, mention « à confirmer » | une plaque lue de travers mais au bon format ; avec le modèle 3B, le voyant allumé n'est **pas** reconnu : citer sa couleur |
+| Documents contradictoires | avertissement ajouté par le code quand un autre document traite du même équipement | une seule des deux valeurs est donnée, sans dire qu'elles se contredisent : lire les deux documents |
+| Abstention à tort | seuil adapté quand l'équipement est nommé | environ une question mal formulée sur quatre reste sans réponse : reformuler avec l'équipement et le mot du manuel |
 | Consigne cachée dans un document ou une photo | outils appelés par le code seul, sources traitées comme des données | une formulation influencée dans le texte de la réponse |
 | Accès à un document réservé | filtre dans la requête, revérifié avant citation et ouverture | dépend de groupes correctement renseignés |
 | Ticket non voulu | approbation liée à l'utilisateur et au contenu exact | une approbation donnée sans relire |
